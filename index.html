@@ -1,3 +1,10 @@
+<!DOCTYPE html> <html lang="ur" dir="rtl"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Mobile Shop Billing</title> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap"> <style> :root{--bg:#eef2f4;--card:#fff;--ink:#12303a;--mute:#5d737b;--line:#d5dfe3;--acc:#0f7b6c;--bad:#b3261e} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/2.1 "Noto Nastaliq Urdu",Tahoma,serif} html[lang=en] body,html[lang=es] body{font:16px/1.5 system-ui,sans-serif} .wrap{display:flex;min-height:100vh} aside{width:215px;flex:none;background:var(--card);border-inline-end:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px} aside h1{font-size:18px;margin:0;color:var(--acc)} nav{display:flex;flex-direction:column;gap:4px} nav button{width:100%;text-align:start;padding:7px 10px;border:0;background:transparent;color:var(--ink);f...
+Inbox
+
+Muhammed Irfan <irfan6927201@gmail.com>
+9:24 AM (1 hour ago)
+to irfan6727201
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -43,6 +50,13 @@ input,select,textarea{font:inherit;width:100%;padding:7px 10px;border:1px solid 
 .spop{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:6px;max-height:140px;overflow-y:auto}
 pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;direction:ltr;text-align:left;font:13px/1.5 monospace}
 #pZone{display:none}
+#langSel,#aLang{width:auto;min-height:28px;padding:1px 8px;font-size:13px;align-self:flex-start;border-radius:6px}
+#rcModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#rcModal .card{width:100%;max-width:380px;margin:auto;max-height:100%;overflow:auto}
+@media print{#rcModal{display:none!important}}
+#scanModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#scanModal .card{width:100%;max-width:380px;margin:auto}
+@media print{#scanModal{display:none!important}}
 @media(max-width:700px){.wrap{flex-direction:column}aside{width:100%}nav{display:none}}
 @media print{.wrap{display:none!important}#pZone{display:block!important;white-space:pre-wrap;font:13px/1.5 monospace;direction:ltr;text-align:left}}
 #auth{position:fixed;inset:0;background:var(--bg);display:flex;overflow:auto;padding:16px;z-index:9}
@@ -52,183 +66,188 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 </head>
 <body>
 <div id="pZone"></div>
+<div id="scanModal"><div class="card"><div id="scanReader" style="width:100%"></div><div id="scanMsg" style="font-weight:700;text-align:center;min-height:2em;margin:6px 0"></div><button class="btn sec" id="scanClose" data-ur="بند کریں" data-en="Close" data-es="Cerrar">بند کریں</button></div></div>
+<div id="rcModal"><div class="card"><pre id="rmText"></pre><div class="row"><button class="btn" id="rmPrint" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button><button class="btn q" id="rmClose" data-ur="بند کریں" data-en="Close" data-es="Cerrar">بند کریں</button></div></div></div>
 <div id="auth"><div class="card">
-  <select id="aLang"><option value="en">English</option><option value="es">Español</option><option value="ur">اردو</option></select>
-  <b data-en="Log in" data-es="Iniciar sesión" data-ur="لاگ اِن">Log in</b>
-  <input id="aEmail" type="email" dir="ltr" autocomplete="username" data-pen="Email" data-pes="Correo electrónico" data-pur="ای میل">
-  <input id="aPass" type="password" dir="ltr" autocomplete="current-password" data-pen="Password" data-pes="Contraseña" data-pur="پاس ورڈ">
-  <button class="btn" id="aIn" data-en="Log in" data-es="Entrar" data-ur="لاگ اِن">Log in</button>
-  <button class="btn sec" id="aUp" data-en="Create new account" data-es="Crear cuenta nueva" data-ur="نیا اکاؤنٹ بنائیں">Create new account</button>
-  <button class="btn q" id="aForgot" data-en="Forgot password?" data-es="¿Olvidaste la contraseña?" data-ur="پاس ورڈ بھول گئے؟">Forgot password?</button>
-  <div id="aMsg" role="status" style="font-weight:700;text-align:center;min-height:2em"></div>
+<select id="aLang"><option value="en">English</option><option value="es">Español</option><option value="ur">اردو</option></select>
+<b data-en="Log in" data-es="Iniciar sesión" data-ur="لاگ اِن">Log in</b>
+<input id="aEmail" type="email" dir="ltr" autocomplete="username" data-pen="Email" data-pes="Correo electrónico" data-pur="ای میل">
+<input id="aPass" type="password" dir="ltr" autocomplete="current-password" data-pen="Password" data-pes="Contraseña" data-pur="پاس ورڈ">
+<button class="btn" id="aIn" data-en="Log in" data-es="Entrar" data-ur="لاگ اِن">Log in</button>
+<button class="btn sec" id="aUp" data-en="Create new account" data-es="Crear cuenta nueva" data-ur="نیا اکاؤنٹ بنائیں">Create new account</button>
+<button class="btn q" id="aForgot" data-en="Forgot password?" data-es="¿Olvidaste la contraseña?" data-ur="پاس ورڈ بھول گئے؟">Forgot password?</button>
+<div id="aMsg" role="status" style="font-weight:700;text-align:center;min-height:2em"></div>
 </div></div>
 <div class="wrap">
 <aside>
-  <button class="btn q" id="logout" data-en="Log out" data-es="Salir" data-ur="لاگ آؤٹ">Log out</button>
-  <div class="m" id="sync"></div>
-  <h1 id="shopTitle">موبائل شاپ بلنگ</h1>
-  <select id="langSel"><option value="ur">اردو</option><option value="en">English</option><option value="es">Español</option></select>
-  <select id="menuDrop">
-    <option value="bill" data-ur="بل" data-en="Bill" data-es="Factura">بل</option>
-    <option value="ret" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</option>
-    <option value="prod" data-ur="پروڈکٹس" data-en="Products" data-es="Productos">پروڈکٹس</option>
-    <option value="rep" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</option>
-    <option value="khata" data-ur="کھاتا" data-en="Credit" data-es="Créditos">کھاتا</option>
-    <option value="pur" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</option>
-    <option value="rpt" data-ur="رپورٹ" data-en="Report" data-es="Informes">رپورٹ</option>
-    <option value="hist" data-ur="ریکارڈ" data-en="History" data-es="Historial">ریکارڈ</option>
-    <option value="set" data-ur="دکان" data-en="Shop" data-es="Tienda">دکان</option>
-  </select>
-  <nav id="nav">
-    <button data-t="bill" class="on" data-ur="بل" data-en="Bill" data-es="Factura">بل</button>
-    <button data-t="ret" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</button>
-    <button data-t="prod" data-ur="پروڈکٹس" data-en="Products" data-es="Productos">پروڈکٹس</button>
-    <button data-t="rep" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</button>
-    <button data-t="khata" data-ur="کھاتا" data-en="Credit" data-es="Créditos">کھاتا</button>
-    <button data-t="pur" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</button>
-    <button data-t="rpt" data-ur="رپورٹ" data-en="Report" data-es="Informes">رپورٹ</button>
-    <button data-t="hist" data-ur="ریکارڈ" data-en="History" data-es="Historial">ریکارڈ</button>
-    <button data-t="set" data-ur="دکان" data-en="Shop" data-es="Tienda">دکان</button>
-  </nav>
+<button class="btn q" id="logout" data-en="Log out" data-es="Salir" data-ur="لاگ آؤٹ">Log out</button>
+<div class="m" id="sync"></div>
+<h1 id="shopTitle">موبائل شاپ بلنگ</h1>
+<select id="langSel"><option value="ur">اردو</option><option value="en">English</option><option value="es">Español</option></select>
+<select id="menuDrop">
+<option value="bill" data-ur="بل" data-en="Bill" data-es="Factura">بل</option>
+<option value="ret" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</option>
+<option value="prod" data-ur="پروڈکٹس" data-en="Products" data-es="Productos">پروڈکٹس</option>
+<option value="rep" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</option>
+<option value="khata" data-ur="کھاتا" data-en="Credit" data-es="Créditos">کھاتا</option>
+<option value="pur" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</option>
+<option value="rpt" data-ur="رپورٹ" data-en="Report" data-es="Informes">رپورٹ</option>
+<option value="hist" data-ur="ریکارڈ" data-en="History" data-es="Historial">ریکارڈ</option>
+<option value="set" data-ur="دکان" data-en="Shop" data-es="Tienda">دکان</option>
+</select>
+<nav id="nav">
+<button data-t="bill" class="on" data-ur="بل" data-en="Bill" data-es="Factura">بل</button>
+<button data-t="ret" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</button>
+<button data-t="prod" data-ur="پروڈکٹس" data-en="Products" data-es="Productos">پروڈکٹس</button>
+<button data-t="rep" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</button>
+<button data-t="khata" data-ur="کھاتا" data-en="Credit" data-es="Créditos">کھاتا</button>
+<button data-t="pur" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</button>
+<button data-t="rpt" data-ur="رپورٹ" data-en="Report" data-es="Informes">رپورٹ</button>
+<button data-t="hist" data-ur="ریکارڈ" data-en="History" data-es="Historial">ریکارڈ</button>
+<button data-t="set" data-ur="دکان" data-en="Shop" data-es="Tienda">دکان</button>
+</nav>
 </aside>
 
 <main>
-  <div id="lowAlertBox" class="alert-box" style="display:none"></div>
 
-  <section id="bill" class="on">
-    <div class="card">
-      <div class="row" style="margin:0"><input id="sBox" data-pur="پروڈکٹ نام یا بارکوڈ لکھیں..." data-pen="Type product or barcode..." data-pes="Producto o código..."></div>
-      <div id="sRes" style="display:none;margin-top:6px"></div>
-    </div>
-    <div class="card" id="cartBox"></div>
-    <div class="card">
-      <div class="row"><input id="cName" data-pur="گاہک کا نام" data-pen="Customer name" data-pes="Cliente"><input id="cPhone" data-pur="فون نمبر" data-pen="Phone" data-pes="Teléfono"></div>
-      <div class="row">
-        <input id="disc" type="number" data-pur="ڈسکاؤنٹ (€)" data-pen="Discount (€)" data-pes="Descuento (€)">
-        <input id="tax" type="number" data-pur="ٹیکس %" data-pen="Tax %" data-pes="IVA %">
-        <select id="pMode"><option value="Cash" data-ur="کیش" data-en="Cash" data-es="Efectivo">کیش</option><option value="Card" data-ur="کارڈ" data-en="Card" data-es="Tarjeta">کارڈ</option><option value="Online" data-ur="آن لائن" data-en="Online" data-es="Banco">آن لائن</option></select>
-      </div>
-      <div class="row"><input id="paid" type="number" data-pur="وصول رقم (خالی = مکمل)" data-pen="Received (blank = full)" data-pes="Recibido (vacío = total)"></div>
-      <div class="sum" id="sumBox"></div>
-      <div class="row" style="margin-top:8px">
-        <button class="btn" id="saveBill" data-ur="محفوظ کریں" data-en="Save Bill" data-es="Guardar">محفوظ کریں</button>
-        <button class="btn sec" id="printBill" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
-        <button class="btn q" id="clearBill" data-ur="صاف" data-en="Clear" data-es="Limpiar">صاف</button>
-      </div>
-    </div>
-    <div class="card" id="rcCard" style="display:none"><pre id="rcText"></pre><button class="btn sec" id="reprintLast" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button></div>
-  </section>
 
-  <section id="ret">
-    <div class="card">
-      <div class="row"><select id="retSel"></select><input id="retQty" type="number" min="1" value="1" data-pur="تعداد *" data-pen="Qty *" data-pes="Cant *"></div>
-      <div class="row"><input id="retRef" type="number" step="0.01" data-pur="واپس رقم € *" data-pen="Refund € *" data-pes="Devolución € *"><input id="retCust" data-pur="گاہک" data-pen="Customer" data-pes="Cliente"></div>
-      <div class="row"><input id="retRsn" data-pur="وجہ" data-pen="Reason" data-pes="Motivo"></div>
-      <div class="row">
-        <button class="btn bad" id="saveRet" data-ur="واپسی درج کریں" data-en="Save Return" data-es="Guardar Devolución">واپسی درج کریں</button>
-        <button class="btn sec" id="printRet" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
-      </div>
-    </div>
-    <div class="card" id="retList"></div>
-  </section>
+<section id="bill" class="on">
+<div class="card">
+<div class="row" style="margin:0"><input id="sBox" data-pur="پروڈکٹ نام یا بارکوڈ لکھیں..." data-pen="Type product or barcode..." data-pes="Producto o código..."><button class="btn" id="scanBtn" title="Scan" style="flex:none;min-width:48px">📷</button></div>
+<div id="sRes" style="display:none;margin-top:6px"></div>
+</div>
+<div class="card" id="cartBox"></div>
+<div class="card">
+<div class="row"><input id="cName" data-pur="گاہک کا نام" data-pen="Customer name" data-pes="Cliente"><input id="cPhone" data-pur="فون نمبر" data-pen="Phone" data-pes="Teléfono"></div>
+<div class="row">
+<input id="disc" type="number" data-pur="ڈسکاؤنٹ (€)" data-pen="Discount (€)" data-pes="Descuento (€)">
+<input id="tax" type="number" data-pur="ٹیکس %" data-pen="Tax %" data-pes="IVA %">
+<select id="pMode"><option value="Cash" data-ur="کیش" data-en="Cash" data-es="Efectivo">کیش</option><option value="Card" data-ur="کارڈ" data-en="Card" data-es="Tarjeta">کارڈ</option><option value="Online" data-ur="آن لائن" data-en="Online" data-es="Banco">آن لائن</option></select>
+</div>
+<div class="row"><input id="paid" type="number" data-pur="وصول رقم (خالی = مکمل)" data-pen="Received (blank = full)" data-pes="Recibido (vacío = total)"></div>
+<div class="sum" id="sumBox"></div>
+<div class="row" style="margin-top:8px">
+<button class="btn" id="printBill" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button>
+<button class="btn q" id="clearBill" data-ur="صاف" data-en="Clear" data-es="Limpiar">صاف</button>
+</div>
+</div>
+<div class="card" id="rcCard" style="display:none"><pre id="rcText"></pre><button class="btn sec" id="reprintLast" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button></div>
+</section>
 
-  <section id="prod">
-    <div class="card">
-      <input type="hidden" id="editProdId">
-      <div class="row"><input id="pName" data-pur="پروڈکٹ نام *" data-pen="Product *" data-pes="Producto *"><input id="pBrand" data-pur="برانڈ / تفصیل" data-pen="Brand / Details" data-pes="Marca / Detalle"></div>
-      <div class="row">
-        <input id="pPrice" type="number" step="0.01" data-pur="فروخت قیمت € *" data-pen="Selling price € *" data-pes="Precio venta € *">
-        <input id="pCost" type="number" step="0.01" data-pur="خرید قیمت €" data-pen="Cost price €" data-pes="Precio coste €">
-      </div>
-      <div class="row">
-        <input id="pStock" type="number" min="0" data-pur="اسٹاک (تعداد)" data-pen="Stock qty" data-pes="Stock">
-        <input id="pLow" type="number" min="0" data-pur="لو اسٹاک الرٹ حد (مثلاً 2)" data-pen="Low stock limit (e.g. 2)" data-pes="Límite bajo stock (ej. 2)">
-      </div>
-      <div class="row">
-        <input id="pCode" data-pur="بارکوڈ / IMEI" data-pen="Barcode / IMEI" data-pes="Código / IMEI">
-        <button class="btn" id="addProd" data-ur="پروڈکٹ شامل کریں" data-en="Add Product" data-es="Añadir Producto">پروڈکٹ شامل کریں</button>
-        <button class="btn q" id="cancelEditBtn" style="display:none" data-ur="منسوخ" data-en="Cancel" data-es="Cancelar">منسوخ</button>
-      </div>
-    </div>
-    <div class="card" id="prodList"></div>
-  </section>
+<section id="ret">
+<div class="card">
+<div class="row"><select id="retSel"></select><input id="retQty" type="number" min="1" value="1" data-pur="تعداد *" data-pen="Qty *" data-pes="Cant *"></div>
+<div class="row"><input id="retRef" type="number" step="0.01" data-pur="واپس رقم € *" data-pen="Refund € *" data-pes="Devolución € *"><input id="retCust" data-pur="گاہک" data-pen="Customer" data-pes="Cliente"></div>
+<div class="row"><input id="retRsn" data-pur="وجہ" data-pen="Reason" data-pes="Motivo"></div>
+<div class="row">
+<button class="btn bad" id="saveRet" data-ur="واپسی درج کریں" data-en="Save Return" data-es="Guardar Devolución">واپسی درج کریں</button>
+<button class="btn sec" id="printRet" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
+</div>
+</div>
+<div class="card" id="retList"></div>
+</section>
 
-  <section id="rep">
-    <div class="card">
-      <div class="row"><input id="rCust" data-pur="گاہک نام *" data-pen="Customer *" data-pes="Cliente *"><input id="rPhone" data-pur="فون" data-pen="Phone" data-pes="Teléfono"></div>
-      <div class="row"><input id="rModel" autocomplete="off" data-pur="ماڈل لکھیں * (مثلاً iPhone 13)" data-pen="Mobile Model * (e.g. iPhone 13)" data-pes="Modelo * (ej. iPhone 13)"><input id="rFault" data-pur="خرابی *" data-pen="Fault *" data-pes="Avería *"></div>
-      <div class="pbox">
-        <div class="m" style="margin-bottom:5px" data-ur="ماڈل کے مطابق اسٹاک پارٹ سرچ کریں یا نیچے خود شامل کریں:" data-en="Search matching stock parts or add custom parts below:" data-pes="Buscar piezas del modelo o añadir manualmente:">ماڈل کے مطابق اسٹاک پارٹ سرچ کریں یا نیچے خود شامل کریں:</div>
-        <div class="row" style="margin-bottom:5px"><input id="rPSearch" autocomplete="off" data-pur="پارٹ سرچ کریں..." data-pen="Search part..." data-pes="Buscar pieza..."></div>
-        <div id="rPRes" class="spop" style="display:none"></div>
-        <div class="row" style="margin-bottom:5px">
-          <input id="rCPName" data-pur="نیا پارٹ نام" data-pen="Custom part name" data-pes="Pieza manual">
-          <input id="rCPCost" type="number" step="0.01" data-pur="قیمت €" data-pen="Cost €" data-pes="Coste €">
-          <button class="btn q" type="button" id="addCPBtn" data-ur="+ شامل کریں" data-en="+ Add" data-es="+ Añadir">+ شامل کریں</button>
-        </div>
-        <div id="rPartsBox"></div>
-      </div>
-      <div class="row">
-        <input id="rFee" type="number" step="0.01" data-pur="کل چارجز € *" data-pen="Total charges € *" data-pes="Total € *">
-        <select id="rMode"><option value="Cash" data-ur="کیش" data-en="Cash" data-es="Efectivo">کیش</option><option value="Card" data-ur="کارڈ" data-en="Card" data-es="Tarjeta">کارڈ</option><option value="Online" data-ur="آن لائن" data-en="Online" data-es="Banco">آن لائن</option></select>
-      </div>
-      <div class="row">
-        <button class="btn" id="addRep" data-ur="محفوظ کریں" data-en="Save Repair" data-es="Guardar">محفوظ کریں</button>
-        <button class="btn sec" id="printRep" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
-      </div>
-    </div>
-    <div class="card" id="repList"></div>
-  </section>
+<section id="prod">
+<div class="card">
+<div class="row" style="margin:0"><button class="btn sec" id="pLowBtn"></button><button class="btn sec" id="pOutBtn"></button><button class="btn" id="pAddBtn"></button></div>
+<div class="m" id="prodCount" style="font-weight:700;margin-top:8px"></div>
+</div>
+<div class="card" id="prodForm" style="display:none">
+<input type="hidden" id="editProdId">
+<div class="row"><input id="pName" data-pur="پروڈکٹ نام *" data-pen="Product *" data-pes="Producto *"><input id="pBrand" data-pur="برانڈ / تفصیل" data-pen="Brand / Details" data-pes="Marca / Detalle"></div>
+<div class="row">
+<input id="pPrice" type="number" step="0.01" data-pur="فروخت قیمت € *" data-pen="Selling price € *" data-pes="Precio venta € *">
+<input id="pCost" type="number" step="0.01" data-pur="خرید قیمت €" data-pen="Cost price €" data-pes="Precio coste €">
+</div>
+<div class="row">
+<input id="pStock" type="number" min="0" data-pur="اسٹاک (تعداد)" data-pen="Stock qty" data-pes="Stock">
+<input id="pLow" type="number" min="0" data-pur="لو اسٹاک الرٹ حد (مثلاً 2)" data-pen="Low stock limit (e.g. 2)" data-pes="Límite bajo stock (ej. 2)">
+</div>
+<div class="row">
+<input id="pCode" data-pur="بارکوڈ / IMEI" data-pen="Barcode / IMEI" data-pes="Código / IMEI">
+<button class="btn" id="addProd" data-ur="پروڈکٹ شامل کریں" data-en="Add Product" data-es="Añadir Producto">پروڈکٹ شامل کریں</button>
+<button class="btn q" id="cancelEditBtn" style="display:none" data-ur="منسوخ" data-en="Cancel" data-es="Cancelar">منسوخ</button>
+</div>
+</div>
+<div class="card" id="prodList"></div>
+</section>
 
-  <section id="khata"><div class="card" id="khataList"></div></section>
+<section id="rep">
+<div class="card">
+<div class="row"><input id="rCust" data-pur="گاہک نام *" data-pen="Customer *" data-pes="Cliente *"><input id="rPhone" data-pur="فون" data-pen="Phone" data-pes="Teléfono"></div>
+<div class="row"><input id="rModel" autocomplete="off" data-pur="ماڈل لکھیں * (مثلاً iPhone 13)" data-pen="Mobile Model * (e.g. iPhone 13)" data-pes="Modelo * (ej. iPhone 13)"><input id="rFault" data-pur="خرابی *" data-pen="Fault *" data-pes="Avería *"></div>
+<div class="pbox">
+<div class="m" style="margin-bottom:5px" data-ur="ماڈل کے مطابق اسٹاک پارٹ سرچ کریں یا نیچے خود شامل کریں:" data-en="Search matching stock parts or add custom parts below:" data-pes="Buscar piezas del modelo o añadir manualmente:">ماڈل کے مطابق اسٹاک پارٹ سرچ کریں یا نیچے خود شامل کریں:</div>
+<div class="row" style="margin-bottom:5px"><input id="rPSearch" autocomplete="off" data-pur="پارٹ سرچ کریں..." data-pen="Search part..." data-pes="Buscar pieza..."></div>
+<div id="rPRes" class="spop" style="display:none"></div>
+<div class="row" style="margin-bottom:5px">
+<input id="rCPName" data-pur="نیا پارٹ نام" data-pen="Custom part name" data-pes="Pieza manual">
+<input id="rCPCost" type="number" step="0.01" data-pur="قیمت €" data-pen="Cost €" data-pes="Coste €">
+<button class="btn q" type="button" id="addCPBtn" data-ur="+ شامل کریں" data-en="+ Add" data-es="+ Añadir">+ شامل کریں</button>
+</div>
+<div id="rPartsBox"></div>
+</div>
+<div class="row">
+<input id="rFee" type="number" step="0.01" data-pur="کل چارجز € *" data-pen="Total charges € *" data-pes="Total € *">
+<select id="rMode"><option value="Cash" data-ur="کیش" data-en="Cash" data-es="Efectivo">کیش</option><option value="Card" data-ur="کارڈ" data-en="Card" data-es="Tarjeta">کارڈ</option><option value="Online" data-ur="آن لائن" data-en="Online" data-es="Banco">آن لائن</option></select>
+</div>
+<div class="row">
+<button class="btn" id="addRep" data-ur="محفوظ کریں" data-en="Save Repair" data-es="Guardar">محفوظ کریں</button>
+<button class="btn sec" id="printRep" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
+</div>
+</div>
+<div class="card" id="repList"></div>
+</section>
 
-  <section id="pur">
-    <div class="card">
-      <div class="row"><input id="purSup" data-pur="سپلائر *" data-pen="Supplier *" data-pes="Proveedor *"><input id="purItem" data-pur="پروڈکٹ *" data-pen="Product *" data-pes="Producto *"></div>
-      <div class="row"><input id="purQty" type="number" data-pur="تعداد *" data-pen="Qty *" data-pes="Cant *"><input id="purCost" type="number" data-pur="خرید € *" data-pen="Cost € *" data-pes="Coste € *"><input id="purSell" type="number" data-pur="فروخت €" data-pen="Sell €" data-pes="Venta €"></div>
-      <button class="btn" id="addPur" data-ur="خریداری محفوظ" data-en="Save Purchase" data-es="Guardar">خریداری محفوظ</button>
-    </div>
-    <div class="card" id="purList"></div>
-  </section>
+<section id="khata"><div class="card" id="khataList"></div></section>
 
-  <section id="rpt">
-    <div class="card">
-      <div class="row" id="rptPre">
-        <button class="btn q on" data-r="today" data-ur="آج" data-en="Today" data-es="Hoy">آج</button>
-        <button class="btn q" data-r="week" data-ur="ہفتہ" data-en="Week" data-es="Semana">ہفتہ</button>
-        <button class="btn q" data-r="month" data-ur="مہینہ" data-en="Month" data-es="Mes">مہینہ</button>
-        <button class="btn q" data-r="year" data-ur="سال" data-en="Year" data-es="Año">سال</button>
-        <button class="btn q" data-r="all" data-ur="مکمل" data-en="All" data-es="Todo">مکمل</button>
-      </div>
-      <div class="row">
-        <div><label class="m" data-ur="سے" data-en="From" data-es="Desde">سے</label><input type="date" id="rFrom"></div>
-        <div><label class="m" data-ur="تک" data-en="To" data-es="Hasta">تک</label><input type="date" id="rTo"></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn sec" style="width:100%" id="printRpt" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button></div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="card"><span class="m" data-ur="فروخت" data-en="Sales" data-es="Ventas">فروخت</span><b id="stSales">€0</b></div>
-      <div class="card"><span class="m" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</span><b id="stRep">€0</b></div>
-      <div class="card"><span class="m" data-ur="خالص منافع" data-en="Net Profit" data-es="Beneficio">خالص منافع</span><b id="stProfit">€0</b></div>
-      <div class="card"><span class="m" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</span><b id="stRet" class="warn">€0</b></div>
-      <div class="card"><span class="m" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</span><b id="stPur">€0</b></div>
-      <div class="card"><span class="m" data-ur="کھاتا" data-en="Credit" data-es="Crédito">کھاتا</span><b id="stKhata">€0</b></div>
-    </div>
-    <div class="card" id="rptPay"></div>
-    <div class="card" id="rptList"></div>
-  </section>
+<section id="pur">
+<div class="card">
+<div class="row"><input id="purSup" data-pur="سپلائر *" data-pen="Supplier *" data-pes="Proveedor *"><input id="purItem" data-pur="پروڈکٹ *" data-pen="Product *" data-pes="Producto *"></div>
+<div class="row"><input id="purQty" type="number" data-pur="تعداد *" data-pen="Qty *" data-pes="Cant *"><input id="purCost" type="number" data-pur="خرید € *" data-pen="Cost € *" data-pes="Coste € *"><input id="purSell" type="number" data-pur="فروخت €" data-pen="Sell €" data-pes="Venta €"></div>
+<button class="btn" id="addPur" data-ur="خریداری محفوظ" data-en="Save Purchase" data-es="Guardar">خریداری محفوظ</button>
+</div>
+<div class="card" id="purList"></div>
+</section>
 
-  <section id="hist"><div class="card" id="histList"></div></section>
+<section id="rpt">
+<div class="card">
+<div class="row" id="rptPre">
+<button class="btn q on" data-r="today" data-ur="آج" data-en="Today" data-es="Hoy">آج</button>
+<button class="btn q" data-r="week" data-ur="ہفتہ" data-en="Week" data-es="Semana">ہفتہ</button>
+<button class="btn q" data-r="month" data-ur="مہینہ" data-en="Month" data-es="Mes">مہینہ</button>
+<button class="btn q" data-r="year" data-ur="سال" data-en="Year" data-es="Año">سال</button>
+<button class="btn q" data-r="all" data-ur="مکمل" data-en="All" data-es="Todo">مکمل</button>
+</div>
+<div class="row">
+<div><label class="m" data-ur="سے" data-en="From" data-es="Desde">سے</label><input type="date" id="rFrom"></div>
+<div><label class="m" data-ur="تک" data-en="To" data-es="Hasta">تک</label><input type="date" id="rTo"></div>
+<div style="display:flex;align-items:flex-end"><button class="btn sec" style="width:100%" id="printRpt" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button></div>
+</div>
+</div>
+<div class="stats">
+<div class="card"><span class="m" data-ur="فروخت" data-en="Sales" data-es="Ventas">فروخت</span><b id="stSales">€0</b></div>
+<div class="card"><span class="m" data-ur="ریپیئر" data-en="Repairs" data-es="Reparaciones">ریپیئر</span><b id="stRep">€0</b></div>
+<div class="card"><span class="m" data-ur="خالص منافع" data-en="Net Profit" data-es="Beneficio">خالص منافع</span><b id="stProfit">€0</b></div>
+<div class="card"><span class="m" data-ur="واپسی" data-en="Returns" data-es="Devoluciones">واپسی</span><b id="stRet" class="warn">€0</b></div>
+<div class="card"><span class="m" data-ur="خریداری" data-en="Purchases" data-es="Compras">خریداری</span><b id="stPur">€0</b></div>
+<div class="card"><span class="m" data-ur="کھاتا" data-en="Credit" data-es="Crédito">کھاتا</span><b id="stKhata">€0</b></div>
+</div>
+<div class="card" id="rptPay"></div>
+<div class="card" id="rptList"></div>
+</section>
 
-  <section id="set">
-    <div class="card">
-      <div class="row"><input id="sName" data-pur="دکان نام" data-pen="Shop name" data-pes="Tienda"></div>
-      <div class="row"><input id="sPhone" data-pur="فون" data-pen="Phone" data-pes="Teléfono"></div>
-      <div class="row"><input id="sCur" data-pur="کرنسی (€)" data-pen="Currency (€)" data-pes="Moneda (€)"></div>
-      <div class="row"><textarea id="sDesc" data-pur="رسید نوٹ..." data-pen="Footer note..." data-pes="Nota al pie..."></textarea></div>
-      <button class="btn" id="saveSet" data-ur="محفوظ کریں" data-en="Save" data-es="Guardar">محفوظ کریں</button>
-    </div>
-  </section>
+<section id="hist"><div class="card" id="histList"></div></section>
+
+<section id="set">
+<div class="card">
+<div class="row"><input id="sName" data-pur="دکان نام" data-pen="Shop name" data-pes="Tienda"></div>
+<div class="row"><input id="sPhone" data-pur="فون" data-pen="Phone" data-pes="Teléfono"></div>
+<div class="row"><input id="sCur" data-pur="کرنسی (€)" data-pen="Currency (€)" data-pes="Moneda (€)"></div>
+<div class="row"><textarea id="sDesc" data-pur="رسید نوٹ..." data-pen="Footer note..." data-pes="Nota al pie..."></textarea></div>
+<button class="btn" id="saveSet" data-ur="محفوظ کریں" data-en="Save" data-es="Guardar">محفوظ کریں</button>
+</div>
+</section>
 </main>
 </div>
 
@@ -236,30 +255,37 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <script>
 function blankDb() { return { shop: { name: 'Mobile Shop', phone: '', cur: '€', desc: '' }, products: [], sales: [], repairs: [], khata: [], purchases: [], returns: [] }; }
 var db = blankDb(), uid = null;
-var cart = [], rParts = [], lang = localStorage.getItem('mobPOS_lang') || 'en';
+var prodFilter = '', cart = [], rParts = [], lang = localStorage.getItem('mobPOS_lang') || 'en';
 
 var L = {
-  ur: { empty:'بل خالی ہے', sub:'کل:', disc:'ڈسکاؤنٹ:', tot:'واجب الادا:', saved:'محفوظ!', noItem:'پہلے آئٹم شامل کریں', noMatch:'کوئی پارٹ نہیں ملا', stock:'اسٹاک:', lowAlert:'⚠️ کم اسٹاک الرٹ:', print:'پرنٹ', retBtn:'واپسی', done:'مکمل', pend:'زیر التوا', paid:'وصول', noKhata:'کوئی بقایا نہیں', noRep:'کوئی ریکارڈ نہیں', noPur:'کوئی ریکارڈ نہیں', noRet:'کوئی ریکارڈ نہیں', noSale:'کوئی ریکارڈ نہیں', selProd:'پروڈکٹ منتخب کریں...', cash:'کیش:', card:'کارڈ:', bank:'آن لائن:', part:'پارٹس:', pCost:'پارٹس لاگت:', pick:'+ منتخب', editBtn:'Edit', delBtn:'Delete', addBtn:'پروڈکٹ شامل کریں', updBtn:'اپ ڈیٹ کریں', delConfirm:'ڈیلیٹ کریں؟' },
-  en: { empty:'Cart empty', sub:'Subtotal:', disc:'Discount:', tot:'Total:', saved:'Saved!', noItem:'Add items first', noMatch:'No matching parts', stock:'Stock:', lowAlert:'⚠️ Low Stock Alert:', print:'Print', retBtn:'Return', done:'Done', pend:'Pending', paid:'Paid', noKhata:'No credit', noRep:'No repairs', noPur:'No purchases', noRet:'No returns', noSale:'No records', selProd:'Select product...', cash:'Cash:', card:'Card:', bank:'Online:', part:'Parts:', pCost:'Parts Cost:', pick:'+ Select', editBtn:'Edit', delBtn:'Delete', addBtn:'Add Product', updBtn:'Update Product', delConfirm:'Delete this product?' },
-  es: { empty:'Cesta vacía', sub:'Subtotal:', disc:'Descuento:', tot:'Total:', saved:'¡Guardado!', noItem:'Añade productos', noMatch:'Sin piezas', stock:'Stock:', lowAlert:'⚠️ Alerta Bajo Stock:', print:'Imprimir', retBtn:'Devolver', done:'Listo', pend:'Pendiente', paid:'Cobrado', noKhata:'Sin créditos', noRep:'Sin reparaciones', noPur:'Sin compras', noRet:'Sin devoluciones', noSale:'Sin registros', selProd:'Elegir producto...', cash:'Efectivo:', card:'Tarjeta:', bank:'Banco:', part:'Piezas:', pCost:'Coste Piezas:', pick:'+ Elegir', editBtn:'Editar', delBtn:'Borrar', addBtn:'Añadir Producto', updBtn:'Actualizar', delConfirm:'¿Eliminar producto?' }
+ur: { empty:'بل خالی ہے', sub:'کل:', disc:'ڈسکاؤنٹ:', tot:'واجب الادا:', saved:'محفوظ!', noItem:'پہلے آئٹم شامل کریں', noMatch:'کوئی پارٹ نہیں ملا', stock:'اسٹاک:', lowAlert:'⚠️ کم اسٹاک الرٹ:', print:'پرنٹ', retBtn:'واپسی', done:'مکمل', pend:'زیر التوا', paid:'وصول', noKhata:'کوئی بقایا نہیں', noRep:'کوئی ریکارڈ نہیں', noPur:'کوئی ریکارڈ نہیں', noRet:'کوئی ریکارڈ نہیں', noSale:'کوئی ریکارڈ نہیں', selProd:'پروڈکٹ منتخب کریں...', cash:'کیش:', card:'کارڈ:', bank:'آن لائن:', part:'پارٹس:', pCost:'پارٹس لاگت:', pick:'+ منتخب', editBtn:'Edit', delBtn:'Delete', addBtn:'پروڈکٹ شامل کریں', updBtn:'اپ ڈیٹ کریں', delConfirm:'ڈیلیٹ کریں؟' },
+en: { empty:'Cart empty', sub:'Subtotal:', disc:'Discount:', tot:'Total:', saved:'Saved!', noItem:'Add items first', noMatch:'No matching parts', stock:'Stock:', lowAlert:'⚠️ Low Stock Alert:', print:'Print', retBtn:'Return', done:'Done', pend:'Pending', paid:'Paid', noKhata:'No credit', noRep:'No repairs', noPur:'No purchases', noRet:'No returns', noSale:'No records', selProd:'Select product...', cash:'Cash:', card:'Card:', bank:'Online:', part:'Parts:', pCost:'Parts Cost:', pick:'+ Select', editBtn:'Edit', delBtn:'Delete', addBtn:'Add Product', updBtn:'Update Product', delConfirm:'Delete this product?' },
+es: { empty:'Cesta vacía', sub:'Subtotal:', disc:'Descuento:', tot:'Total:', saved:'¡Guardado!', noItem:'Añade productos', noMatch:'Sin piezas', stock:'Stock:', lowAlert:'⚠️ Alerta Bajo Stock:', print:'Imprimir', retBtn:'Devolver', done:'Listo', pend:'Pendiente', paid:'Cobrado', noKhata:'Sin créditos', noRep:'Sin reparaciones', noPur:'Sin compras', noRet:'Sin devoluciones', noSale:'Sin registros', selProd:'Elegir producto...', cash:'Efectivo:', card:'Tarjeta:', bank:'Banco:', part:'Piezas:', pCost:'Coste Piezas:', pick:'+ Elegir', editBtn:'Editar', delBtn:'Borrar', addBtn:'Añadir Producto', updBtn:'Actualizar', delConfirm:'¿Eliminar producto?' }
 };
 
 function ymd(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
-  document.getElementById('langSel').value = lang;
-  document.querySelectorAll('[data-' + lang + ']').forEach(function(e) { e.textContent = e.getAttribute('data-' + lang); });
-  document.querySelectorAll('[data-p' + lang + ']').forEach(function(e) { e.placeholder = e.getAttribute('data-p' + lang); });
-  document.getElementById('addProd').textContent = document.getElementById('editProdId').value ? L[lang].updBtn : L[lang].addBtn;
+document.documentElement.lang = lang;
+document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+document.getElementById('langSel').value = lang;
+document.querySelectorAll('[data-' + lang + ']').forEach(function(e) { e.textContent = e.getAttribute('data-' + lang); });
+document.querySelectorAll('[data-p' + lang + ']').forEach(function(e) { e.placeholder = e.getAttribute('data-p' + lang); });
+document.getElementById('addProd').textContent = document.getElementById('editProdId').value ? L[lang].updBtn : L[lang].addBtn;
 }
 function save() { localStorage.setItem(cacheKey(), JSON.stringify(db)); localStorage.setItem(cacheKey() + '_dirty', '1'); render(); push(); }
-function doPrint(t) { document.getElementById('pZone').textContent = t; setTimeout(function() { window.print(); }, 100); }
+function doPrint(t) {
+document.getElementById('pZone').textContent = t;
+document.getElementById('rmText').textContent = t;
+document.getElementById('rcModal').style.display = 'flex';
+setTimeout(function() { try { window.print(); } catch (e) {} }, 150);
+}
+document.getElementById('rmPrint').onclick = function() { try { window.print(); } catch (e) {} };
+document.getElementById('rmClose').onclick = function() { document.getElementById('rcModal').style.display = 'none'; };
 function openTab(id) {
-  document.querySelectorAll('main section').forEach(function(s) { s.classList.toggle('on', s.id === id); });
-  document.querySelectorAll('#nav button').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-t') === id); });
-  document.getElementById('menuDrop').value = id;
-  if (id === 'rpt') renderRpt();
+document.querySelectorAll('main section').forEach(function(s) { s.classList.toggle('on', s.id === id); });
+document.querySelectorAll('#nav button').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-t') === id); });
+document.getElementById('menuDrop').value = id;
+if (id === 'rpt') renderRpt();
 }
 
 document.getElementById('menuDrop').onchange = function(e) { openTab(e.target.value); };
@@ -268,201 +294,215 @@ document.getElementById('langSel').onchange = function(e) { lang = e.target.valu
 
 // BILL
 document.getElementById('sBox').oninput = function() {
-  var q = this.value.toLowerCase().trim(), box = document.getElementById('sRes');
-  if (!q) { box.style.display = 'none'; return; }
-  var ex = db.products.find(function(p) { return p.code && p.code.toLowerCase() === q; });
-  if (ex && q.length >= 3) { addCart(ex.id); this.value = ''; box.style.display = 'none'; return; }
-  var list = db.products.filter(function(p) { return p.name.toLowerCase().indexOf(q) > -1 || (p.code && p.code.toLowerCase().indexOf(q) > -1); });
-  box.style.display = 'block';
-  box.innerHTML = list.map(function(p) { return '<div class="item"><b>' + p.name + ' (' + p.stock + ')</b><button class="btn q" onclick="pickP(' + p.id + ')">+ ' + db.shop.cur + p.price + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
+var q = this.value.toLowerCase().trim(), box = document.getElementById('sRes');
+if (!q) { box.style.display = 'none'; return; }
+var ex = db.products.find(function(p) { return p.code && p.code.toLowerCase() === q; });
+if (ex && q.length >= 3) { addCart(ex.id); this.value = ''; box.style.display = 'none'; return; }
+var list = db.products.filter(function(p) { return p.name.toLowerCase().indexOf(q) > -1 || (p.code && p.code.toLowerCase().indexOf(q) > -1); });
+box.style.display = 'block';
+box.innerHTML = list.map(function(p) { return '<div class="item"><b>' + p.name + ' (' + p.stock + ')</b><button class="btn q" onclick="pickP(' + p.id + ')">+ ' + db.shop.cur + p.price + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
 };
 window.pickP = function(id) { addCart(id); document.getElementById('sBox').value = ''; document.getElementById('sRes').style.display = 'none'; };
 function addCart(id) {
-  var p = db.products.find(function(x) { return x.id === id; });
-  if (!p || p.stock <= 0) return alert('Out of stock');
-  var c = cart.find(function(x) { return x.id === id; });
-  if (c) { if (c.qty < p.stock) c.qty++; } else { cart.push({ id: p.id, name: p.name, price: p.price, cost: p.cost || 0, qty: 1 }); }
-  renderCart();
+var p = db.products.find(function(x) { return x.id === id; });
+if (!p || p.stock <= 0) return alert('Out of stock');
+var c = cart.find(function(x) { return x.id === id; });
+if (c) { if (c.qty < p.stock) c.qty++; } else { cart.push({ id: p.id, name: p.name, price: p.price, cost: p.cost || 0, qty: 1 }); }
+renderCart();
 }
 window.remCart = function(id) { cart = cart.filter(function(x) { return x.id !== id; }); renderCart(); };
 function renderCart() {
-  var el = document.getElementById('cartBox');
-  if (!cart.length) { el.innerHTML = '<div class="m" style="text-align:center">' + L[lang].empty + '</div>'; document.getElementById('sumBox').innerHTML = ''; return; }
-  el.innerHTML = cart.map(function(c) { return '<div class="item"><span><b>' + c.name + '</b> x' + c.qty + '</span><span><b>' + db.shop.cur + (c.price * c.qty).toFixed(2) + '</b> <button class="btn q" onclick="remCart(' + c.id + ')">✕</button></span></div>'; }).join('');
-  var sub = cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0), disc = Number(document.getElementById('disc').value) || 0, tax = Number(document.getElementById('tax').value) || 0;
-  var net = Math.max(0, sub - disc), tot = Number((net + (net * tax / 100)).toFixed(2));
-  document.getElementById('sumBox').innerHTML = '<div><span>' + L[lang].sub + '</span><span>' + db.shop.cur + sub.toFixed(2) + '</span></div><div><span>' + L[lang].disc + '</span><span>-' + db.shop.cur + disc.toFixed(2) + '</span></div><div class="t"><span>' + L[lang].tot + '</span><span>' + db.shop.cur + tot + '</span></div>';
+var el = document.getElementById('cartBox');
+if (!cart.length) { el.innerHTML = '<div class="m" style="text-align:center">' + L[lang].empty + '</div>'; document.getElementById('sumBox').innerHTML = ''; return; }
+el.innerHTML = cart.map(function(c) { return '<div class="item"><span><b>' + c.name + '</b> x' + c.qty + '</span><span><b>' + db.shop.cur + (c.price * c.qty).toFixed(2) + '</b> <button class="btn q" onclick="remCart(' + c.id + ')">✕</button></span></div>'; }).join('');
+var sub = cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0), disc = Number(document.getElementById('disc').value) || 0, tax = Number(document.getElementById('tax').value) || 0;
+var net = Math.max(0, sub - disc), tot = Number((net + (net * tax / 100)).toFixed(2));
+document.getElementById('sumBox').innerHTML = '<div><span>' + L[lang].sub + '</span><span>' + db.shop.cur + sub.toFixed(2) + '</span></div><div><span>' + L[lang].disc + '</span><span>-' + db.shop.cur + disc.toFixed(2) + '</span></div><div class="t"><span>' + L[lang].tot + '</span><span>' + db.shop.cur + tot + '</span></div>';
 }
 document.getElementById('disc').oninput = renderCart;
 document.getElementById('tax').oninput = renderCart;
 
 function makeBill(pr) {
-  if (!cart.length) return alert(L[lang].noItem);
-  var sub = cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0), disc = Number(document.getElementById('disc').value) || 0, tax = Number(document.getElementById('tax').value) || 0;
-  var net = Math.max(0, sub - disc), tot = Number((net + (net * tax / 100)).toFixed(2));
-  var costTot = cart.reduce(function(s, c) { return s + ((Number(c.cost) || 0) * c.qty); }, 0);
-  var prof = costTot > 0 ? Number(Math.max(0, net - costTot).toFixed(2)) : 0;
-  var pIn = document.getElementById('paid').value, paid = pIn === '' ? tot : Number(pIn), due = Math.max(0, Number((tot - paid).toFixed(2)));
-  var cust = document.getElementById('cName').value.trim() || 'Walk-in', phone = document.getElementById('cPhone').value.trim(), dStr = ymd();
-  cart.forEach(function(c) { var p = db.products.find(function(x) { return x.id === c.id; }); if (p) p.stock -= c.qty; });
-  var sale = { id: Date.now(), ymd: dStr, date: new Date().toLocaleString(), cust: cust, phone: phone, mode: document.getElementById('pMode').value, items: cart.slice(), total: tot, profit: prof, paid: paid, due: due };
-  db.sales.unshift(sale);
-  if (due > 0) db.khata.unshift({ id: Date.now(), cust: cust, phone: phone, amt: due, date: dStr });
-  var txt = rcStr(sale);
-  document.getElementById('rcText').textContent = txt;
-  document.getElementById('rcCard').style.display = 'block';
-  cart = [];
-  ['cName','cPhone','disc','tax','paid'].forEach(function(i) { document.getElementById(i).value = ''; });
-  save();
-  if (pr) doPrint(txt);
+if (!cart.length) return alert(L[lang].noItem);
+var sub = cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0), disc = Number(document.getElementById('disc').value) || 0, tax = Number(document.getElementById('tax').value) || 0;
+var net = Math.max(0, sub - disc), tot = Number((net + (net * tax / 100)).toFixed(2));
+var costTot = cart.reduce(function(s, c) { return s + ((Number(c.cost) || 0) * c.qty); }, 0);
+var prof = costTot > 0 ? Number(Math.max(0, net - costTot).toFixed(2)) : 0;
+var pIn = document.getElementById('paid').value, paid = pIn === '' ? tot : Number(pIn), due = Math.max(0, Number((tot - paid).toFixed(2)));
+var cust = document.getElementById('cName').value.trim() || 'Walk-in', phone = document.getElementById('cPhone').value.trim(), dStr = ymd();
+cart.forEach(function(c) { var p = db.products.find(function(x) { return x.id === c.id; }); if (p) p.stock -= c.qty; });
+var sale = { id: Date.now(), ymd: dStr, date: new Date().toLocaleString(), cust: cust, phone: phone, mode: document.getElementById('pMode').value, items: cart.slice(), total: tot, profit: prof, paid: paid, due: due };
+db.sales.unshift(sale);
+if (due > 0) db.khata.unshift({ id: Date.now(), saleId: sale.id, cust: cust, phone: phone, amt: due, date: dStr });
+var txt = rcStr(sale);
+document.getElementById('rcText').textContent = txt;
+document.getElementById('rcCard').style.display = 'block';
+cart = [];
+['cName','cPhone','disc','tax','paid'].forEach(function(i) { document.getElementById(i).value = ''; });
+save();
+if (pr) doPrint(txt);
 }
 function rcStr(s) {
-  var note = db.shop.desc ? '\n----------------\n' + db.shop.desc : '';
-  return db.shop.name + ' (' + db.shop.phone + ')\nBill #' + String(s.id).slice(-5) + '\n' + s.date + '\nCustomer: ' + s.cust + '\n----------------\n' + s.items.map(function(i) { return i.name + ' x' + i.qty + ' = ' + db.shop.cur + (i.price * i.qty); }).join('\n') + '\n----------------\nTotal: ' + db.shop.cur + s.total + '\nPaid: ' + db.shop.cur + s.paid + '\nDue: ' + db.shop.cur + s.due + note;
+var note = db.shop.desc ? '\n----------------\n' + db.shop.desc : '';
+return db.shop.name + ' (' + db.shop.phone + ')\nBill #' + String(s.id).slice(-5) + '\n' + s.date + '\nCustomer: ' + s.cust + '\n----------------\n' + s.items.map(function(i) { return i.name + ' x' + i.qty + ' = ' + db.shop.cur + (i.price * i.qty); }).join('\n') + '\n----------------\nTotal: ' + db.shop.cur + s.total + '\nPaid: ' + db.shop.cur + s.paid + '\nDue: ' + db.shop.cur + s.due + note;
 }
-document.getElementById('saveBill').onclick = function() { makeBill(false); };
 document.getElementById('printBill').onclick = function() { makeBill(true); };
 document.getElementById('reprintLast').onclick = function() { doPrint(document.getElementById('rcText').textContent); };
 document.getElementById('clearBill').onclick = function() { cart = []; renderCart(); };
 
 // RETURNS
 document.getElementById('retSel').onchange = function() {
-  var p = db.products.find(function(x) { return x.id === Number(this.value); }.bind(this));
-  if (p) document.getElementById('retRef').value = (p.price * (Number(document.getElementById('retQty').value) || 1)).toFixed(2);
+var p = db.products.find(function(x) { return x.id === Number(this.value); }.bind(this));
+if (p) document.getElementById('retRef').value = (p.price * (Number(document.getElementById('retQty').value) || 1)).toFixed(2);
 };
 window.startRet = function(sid) {
-  var s = db.sales.find(function(x) { return x.id === sid; });
-  if (!s || !s.items.length) return;
-  openTab('ret');
-  document.getElementById('retSel').value = s.items[0].id;
-  document.getElementById('retQty').value = 1;
-  document.getElementById('retRef').value = s.items[0].price;
-  document.getElementById('retCust').value = s.cust || '';
-  document.getElementById('retRsn').value = 'Bill #' + String(s.id).slice(-5);
+var s = db.sales.find(function(x) { return x.id === sid; });
+if (!s || !s.items.length) return;
+openTab('ret');
+document.getElementById('retSel').value = s.items[0].id;
+document.getElementById('retQty').value = 1;
+document.getElementById('retRef').value = s.items[0].price;
+document.getElementById('retCust').value = s.cust || '';
+document.getElementById('retRsn').value = 'Bill #' + String(s.id).slice(-5);
 };
 function addRet(pr) {
-  var p = db.products.find(function(x) { return x.id === Number(document.getElementById('retSel').value); });
-  var qty = Number(document.getElementById('retQty').value) || 0, ref = Number(document.getElementById('retRef').value) || 0;
-  if (!p || qty <= 0) return alert('Select product & qty');
-  p.stock += qty;
-  var cLost = (Number(p.cost) || 0) * qty;
-  var rObj = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), prodName: p.name, qty: qty, amt: ref, profitLost: cLost > 0 ? Math.max(0, ref - cLost) : 0, cust: document.getElementById('retCust').value.trim() || 'Walk-in', reason: document.getElementById('retRsn').value.trim() || '-' };
-  db.returns.unshift(rObj);
-  ['retRef','retCust','retRsn'].forEach(function(i) { document.getElementById(i).value = ''; });
-  document.getElementById('retQty').value = 1;
-  save();
-  if (pr) pRetSlip(rObj.id);
+var p = db.products.find(function(x) { return x.id === Number(document.getElementById('retSel').value); });
+var qty = Number(document.getElementById('retQty').value) || 0, ref = Number(document.getElementById('retRef').value) || 0;
+if (!p || qty <= 0) return alert('Select product & qty');
+p.stock += qty;
+var cLost = (Number(p.cost) || 0) * qty;
+var rObj = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), prodName: p.name, qty: qty, amt: ref, profitLost: cLost > 0 ? Math.max(0, ref - cLost) : 0, cust: document.getElementById('retCust').value.trim() || 'Walk-in', reason: document.getElementById('retRsn').value.trim() || '-' };
+db.returns.unshift(rObj);
+['retRef','retCust','retRsn'].forEach(function(i) { document.getElementById(i).value = ''; });
+document.getElementById('retQty').value = 1;
+save();
+if (pr) pRetSlip(rObj.id);
 }
+window.delSale = function(id) {
+var s = db.sales.find(function(x) { return x.id === id; });
+if (!s) return;
+var M = { ur: 'یہ بل حذف کریں؟ آئٹمز واپس اسٹاک میں جائیں گے۔', en: 'Delete this bill? Items will go back into stock.', es: '¿Eliminar esta factura? Los artículos volverán al stock.' };
+if (!confirm(M[lang])) return;
+s.items.forEach(function(it) { var p = db.products.find(function(x) { return x.id === it.id; }); if (p) p.stock = (Number(p.stock) || 0) + it.qty; });
+var done = false;
+db.khata = db.khata.filter(function(k) {
+if (done) return true;
+if (k.saleId === s.id || (k.saleId === undefined && s.due > 0 && k.cust === s.cust && k.amt === s.due && k.date === s.ymd)) { done = true; return false; }
+return true;
+});
+db.sales = db.sales.filter(function(x) { return x.id !== id; });
+save();
+};
 window.pRetSlip = function(id) {
-  var r = db.returns.find(function(x) { return x.id === id; });
-  if (r) doPrint(db.shop.name + '\nRETURN #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nItem: ' + r.prodName + ' x' + r.qty + '\nRefund: ' + db.shop.cur + r.amt);
+var r = db.returns.find(function(x) { return x.id === id; });
+if (r) doPrint(db.shop.name + '\nRETURN #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nItem: ' + r.prodName + ' x' + r.qty + '\nRefund: ' + db.shop.cur + r.amt);
 };
 document.getElementById('saveRet').onclick = function() { addRet(false); };
 document.getElementById('printRet').onclick = function() { addRet(true); };
 
 // PRODUCTS: ADD, EDIT, +10, DELETE
 function resetPForm() {
-  document.getElementById('editProdId').value = '';
-  ['pName','pBrand','pPrice','pCost','pStock','pLow','pCode'].forEach(function(i) { document.getElementById(i).value = ''; });
-  document.getElementById('cancelEditBtn').style.display = 'none';
-  document.getElementById('addProd').textContent = L[lang].addBtn;
+document.getElementById('editProdId').value = '';
+['pName','pBrand','pPrice','pCost','pStock','pLow','pCode'].forEach(function(i) { document.getElementById(i).value = ''; });
+document.getElementById('cancelEditBtn').style.display = 'none';
+document.getElementById('addProd').textContent = L[lang].addBtn;
 }
 document.getElementById('cancelEditBtn').onclick = resetPForm;
 window.editP = function(id) {
-  var p = db.products.find(function(x) { return x.id === id; });
-  if (!p) return;
-  document.getElementById('editProdId').value = p.id;
-  document.getElementById('pName').value = p.name;
-  document.getElementById('pBrand').value = p.brand || '';
-  document.getElementById('pPrice').value = p.price;
-  document.getElementById('pCost').value = p.cost || '';
-  document.getElementById('pStock').value = p.stock;
-  document.getElementById('pLow').value = (p.low !== undefined) ? p.low : 2;
-  document.getElementById('pCode').value = p.code || '';
-  document.getElementById('cancelEditBtn').style.display = 'inline-block';
-  document.getElementById('addProd').textContent = L[lang].updBtn;
+var p = db.products.find(function(x) { return x.id === id; });
+if (!p) return;
+document.getElementById('editProdId').value = p.id;
+document.getElementById('pName').value = p.name;
+document.getElementById('pBrand').value = p.brand || '';
+document.getElementById('pPrice').value = p.price;
+document.getElementById('pCost').value = p.cost || '';
+document.getElementById('pStock').value = p.stock;
+document.getElementById('pLow').value = (p.low !== undefined) ? p.low : 2;
+document.getElementById('pCode').value = p.code || '';
+document.getElementById('cancelEditBtn').style.display = 'inline-block';
+document.getElementById('addProd').textContent = L[lang].updBtn;
 };
 window.plusStock = function(id, amt) {
-  var p = db.products.find(function(x) { return x.id === id; });
-  if (p) { p.stock = Number(p.stock || 0) + amt; save(); }
+var p = db.products.find(function(x) { return x.id === id; });
+if (p) { p.stock = Number(p.stock || 0) + amt; save(); }
 };
 document.getElementById('addProd').onclick = function() {
-  var n = document.getElementById('pName').value.trim(), pr = Number(document.getElementById('pPrice').value);
-  if (!n || !pr) return alert('Name & Price required');
-  var lv = document.getElementById('pLow').value, eid = Number(document.getElementById('editProdId').value);
-  if (eid) {
-    var ex = db.products.find(function(x) { return x.id === eid; });
-    if (ex) { ex.name = n; ex.brand = document.getElementById('pBrand').value.trim(); ex.price = pr; ex.cost = Number(document.getElementById('pCost').value) || 0; ex.stock = Number(document.getElementById('pStock').value) || 0; ex.low = lv === '' ? 2 : Number(lv); ex.code = document.getElementById('pCode').value.trim(); }
-  } else {
-    db.products.unshift({ id: Date.now(), name: n, brand: document.getElementById('pBrand').value.trim(), price: pr, cost: Number(document.getElementById('pCost').value) || 0, stock: Number(document.getElementById('pStock').value) || 0, low: lv === '' ? 2 : Number(lv), code: document.getElementById('pCode').value.trim() });
-  }
-  resetPForm();
-  save();
+var n = document.getElementById('pName').value.trim(), pr = Number(document.getElementById('pPrice').value);
+if (!n || !pr) return alert('Name & Price required');
+var lv = document.getElementById('pLow').value, eid = Number(document.getElementById('editProdId').value);
+if (eid) {
+var ex = db.products.find(function(x) { return x.id === eid; });
+if (ex) { ex.name = n; ex.brand = document.getElementById('pBrand').value.trim(); ex.price = pr; ex.cost = Number(document.getElementById('pCost').value) || 0; ex.stock = Number(document.getElementById('pStock').value) || 0; ex.low = lv === '' ? 2 : Number(lv); ex.code = document.getElementById('pCode').value.trim(); }
+} else {
+db.products.unshift({ id: Date.now(), name: n, brand: document.getElementById('pBrand').value.trim(), price: pr, cost: Number(document.getElementById('pCost').value) || 0, stock: Number(document.getElementById('pStock').value) || 0, low: lv === '' ? 2 : Number(lv), code: document.getElementById('pCode').value.trim() });
+}
+resetPForm();
+save();
 };
 window.delP = function(id) {
-  if (!confirm(L[lang].delConfirm)) return;
-  db.products = db.products.filter(function(x) { return x.id !== id; });
-  if (Number(document.getElementById('editProdId').value) === id) resetPForm();
-  save();
+if (!confirm(L[lang].delConfirm)) return;
+db.products = db.products.filter(function(x) { return x.id !== id; });
+if (Number(document.getElementById('editProdId').value) === id) resetPForm();
+save();
 };
 
 // REPAIRS
 function filterParts() {
-  var mq = document.getElementById('rModel').value.toLowerCase().trim(), pq = document.getElementById('rPSearch').value.toLowerCase().trim(), box = document.getElementById('rPRes');
-  var q = pq || mq;
-  if (!q) { box.style.display = 'none'; return; }
-  var words = q.split(/\s+/).filter(Boolean);
-  var list = db.products.filter(function(p) { var txt = (p.name + ' ' + (p.brand || '') + ' ' + (p.code || '')).toLowerCase(); return words.every(function(w) { return txt.indexOf(w) > -1; }); });
-  box.style.display = 'block';
-  box.innerHTML = list.map(function(p) { return '<div class="item" style="padding:5px 0"><div><b>' + p.name + '</b> <span class="m">(' + L[lang].stock + ' ' + p.stock + ' | ' + db.shop.cur + (p.cost || p.price || 0) + ')</span></div><button class="btn q" type="button" onclick="pickPart(' + p.id + ')">' + L[lang].pick + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
+var mq = document.getElementById('rModel').value.toLowerCase().trim(), pq = document.getElementById('rPSearch').value.toLowerCase().trim(), box = document.getElementById('rPRes');
+var q = pq || mq;
+if (!q) { box.style.display = 'none'; return; }
+var words = q.split(/\s+/).filter(Boolean);
+var list = db.products.filter(function(p) { var txt = (p.name + ' ' + (p.brand || '') + ' ' + (p.code || '')).toLowerCase(); return words.every(function(w) { return txt.indexOf(w) > -1; }); });
+box.style.display = 'block';
+box.innerHTML = list.map(function(p) { return '<div class="item" style="padding:5px 0"><div><b>' + p.name + '</b> <span class="m">(' + L[lang].stock + ' ' + p.stock + ' | ' + db.shop.cur + (p.cost || p.price || 0) + ')</span></div><button class="btn q" type="button" onclick="pickPart(' + p.id + ')">' + L[lang].pick + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
 }
 document.getElementById('rModel').oninput = filterParts;
 document.getElementById('rPSearch').oninput = filterParts;
 document.getElementById('rPSearch').onfocus = filterParts;
 window.pickPart = function(pid) {
-  var p = db.products.find(function(x) { return x.id === pid; });
-  if (!p || p.stock <= 0) return alert('Out of stock!');
-  if (rParts.filter(function(x) { return x.pid === pid; }).length >= p.stock) return alert('No more stock!');
-  rParts.push({ uid: Date.now() + Math.random(), pid: p.id, name: p.name, cost: Number(p.cost || p.price || 0) });
-  document.getElementById('rPSearch').value = '';
-  document.getElementById('rPRes').style.display = 'none';
-  renderRParts();
+var p = db.products.find(function(x) { return x.id === pid; });
+if (!p || p.stock <= 0) return alert('Out of stock!');
+if (rParts.filter(function(x) { return x.pid === pid; }).length >= p.stock) return alert('No more stock!');
+rParts.push({ uid: Date.now() + Math.random(), pid: p.id, name: p.name, cost: Number(p.cost || p.price || 0) });
+document.getElementById('rPSearch').value = '';
+document.getElementById('rPRes').style.display = 'none';
+renderRParts();
 };
 document.getElementById('addCPBtn').onclick = function() {
-  var n = document.getElementById('rCPName').value.trim(), c = Number(document.getElementById('rCPCost').value) || 0;
-  if (!n) return alert('Enter part name');
-  rParts.push({ uid: Date.now() + Math.random(), pid: null, name: n, cost: c });
-  document.getElementById('rCPName').value = '';
-  document.getElementById('rCPCost').value = '';
-  renderRParts();
+var n = document.getElementById('rCPName').value.trim(), c = Number(document.getElementById('rCPCost').value) || 0;
+if (!n) return alert('Enter part name');
+rParts.push({ uid: Date.now() + Math.random(), pid: null, name: n, cost: c });
+document.getElementById('rCPName').value = '';
+document.getElementById('rCPCost').value = '';
+renderRParts();
 };
 window.remRPart = function(uid) { rParts = rParts.filter(function(x) { return x.uid !== uid; }); renderRParts(); };
 function renderRParts() {
-  var box = document.getElementById('rPartsBox');
-  if (!rParts.length) { box.innerHTML = ''; return; }
-  var tot = rParts.reduce(function(s, x) { return s + x.cost; }, 0);
-  box.innerHTML = rParts.map(function(pt) { return '<div class="item" style="padding:4px 0"><span><b>' + pt.name + '</b>' + (pt.pid ? ' <span class="m">[Stock]</span>' : '') + '</span><span><b>' + db.shop.cur + pt.cost.toFixed(2) + '</b> <button class="btn q" type="button" onclick="remRPart(' + pt.uid + ')">✕</button></span></div>'; }).join('') + '<div class="m" style="text-align:end;margin-top:4px"><b>' + L[lang].pCost + ' ' + db.shop.cur + tot.toFixed(2) + '</b></div>';
+var box = document.getElementById('rPartsBox');
+if (!rParts.length) { box.innerHTML = ''; return; }
+var tot = rParts.reduce(function(s, x) { return s + x.cost; }, 0);
+box.innerHTML = rParts.map(function(pt) { return '<div class="item" style="padding:4px 0"><span><b>' + pt.name + '</b>' + (pt.pid ? ' <span class="m">[Stock]</span>' : '') + '</span><span><b>' + db.shop.cur + pt.cost.toFixed(2) + '</b> <button class="btn q" type="button" onclick="remRPart(' + pt.uid + ')">✕</button></span></div>'; }).join('') + '<div class="m" style="text-align:end;margin-top:4px"><b>' + L[lang].pCost + ' ' + db.shop.cur + tot.toFixed(2) + '</b></div>';
 }
 function addRep(pr) {
-  var c = document.getElementById('rCust').value.trim(), m = document.getElementById('rModel').value.trim();
-  if (!c || !m) return alert('Customer & Model required');
-  rParts.forEach(function(pt) { if (pt.pid) { var inv = db.products.find(function(x) { return x.id === pt.pid; }); if (inv && inv.stock > 0) inv.stock -= 1; } });
-  var pCost = Number(rParts.reduce(function(s, x) { return s + x.cost; }, 0).toFixed(2));
-  var pSum = rParts.map(function(x) { return x.name + ' (' + db.shop.cur + x.cost + ')'; }).join(', ');
-  var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
-  db.repairs.unshift(r);
-  rParts = [];
-  ['rCust','rPhone','rModel','rFault','rPSearch','rCPName','rCPCost','rFee'].forEach(function(i) { document.getElementById(i).value = ''; });
-  document.getElementById('rPRes').style.display = 'none';
-  renderRParts();
-  save();
-  if (pr) pTicket(r.id);
+var c = document.getElementById('rCust').value.trim(), m = document.getElementById('rModel').value.trim();
+if (!c || !m) return alert('Customer & Model required');
+rParts.forEach(function(pt) { if (pt.pid) { var inv = db.products.find(function(x) { return x.id === pt.pid; }); if (inv && inv.stock > 0) inv.stock -= 1; } });
+var pCost = Number(rParts.reduce(function(s, x) { return s + x.cost; }, 0).toFixed(2));
+var pSum = rParts.map(function(x) { return x.name + ' (' + db.shop.cur + x.cost + ')'; }).join(', ');
+var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
+db.repairs.unshift(r);
+rParts = [];
+['rCust','rPhone','rModel','rFault','rPSearch','rCPName','rCPCost','rFee'].forEach(function(i) { document.getElementById(i).value = ''; });
+document.getElementById('rPRes').style.display = 'none';
+renderRParts();
+save();
+if (pr) pTicket(r.id);
 }
 window.pTicket = function(id) {
-  var r = db.repairs.find(function(x) { return x.id === id; });
-  if (!r) return;
-  var note = db.shop.desc ? '\n----------------\n' + db.shop.desc : '';
-  doPrint(db.shop.name + ' (' + db.shop.phone + ')\nREPAIR #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nModel: ' + r.model + '\nFault: ' + r.fault + (r.partName ? '\nParts: ' + r.partName : '') + '\nCharges: ' + db.shop.cur + r.fee + ' (' + (r.mode || 'Cash') + ')' + note);
+var r = db.repairs.find(function(x) { return x.id === id; });
+if (!r) return;
+var note = db.shop.desc ? '\n----------------\n' + db.shop.desc : '';
+doPrint(db.shop.name + ' (' + db.shop.phone + ')\nREPAIR #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nModel: ' + r.model + '\nFault: ' + r.fault + (r.partName ? '\nParts: ' + r.partName : '') + '\nCharges: ' + db.shop.cur + r.fee + ' (' + (r.mode || 'Cash') + ')' + note);
 };
 window.togRep = function(id) { var r = db.repairs.find(function(x) { return x.id === id; }); if (r) r.done = !r.done; save(); };
 document.getElementById('addRep').onclick = function() { addRep(false); };
@@ -471,116 +511,171 @@ document.getElementById('printRep').onclick = function() { addRep(true); };
 // KHATA, PURCHASES, SETTINGS
 window.payK = function(id) { db.khata = db.khata.filter(function(x) { return x.id !== id; }); save(); };
 document.getElementById('addPur').onclick = function() {
-  var sup = document.getElementById('purSup').value.trim(), it = document.getElementById('purItem').value.trim(), q = Number(document.getElementById('purQty').value) || 0, c = Number(document.getElementById('purCost').value) || 0, s = Number(document.getElementById('purSell').value) || 0;
-  if (!sup || !it || q <= 0) return alert('Fill required fields');
-  var ex = db.products.find(function(p) { return p.name.toLowerCase() === it.toLowerCase(); });
-  if (ex) { ex.stock += q; if (c > 0) ex.cost = c; if (s > 0) ex.price = s; } else { db.products.unshift({ id: Date.now(), name: it, brand: '', price: s || c, cost: c, stock: q, low: 2, code: '' }); }
-  db.purchases.unshift({ id: Date.now(), ymd: ymd(), sup: sup, item: it + ' x' + q, amt: Number((q * c).toFixed(2)), date: new Date().toLocaleDateString() });
-  ['purSup','purItem','purQty','purCost','purSell'].forEach(function(i) { document.getElementById(i).value = ''; });
-  save();
+var sup = document.getElementById('purSup').value.trim(), it = document.getElementById('purItem').value.trim(), q = Number(document.getElementById('purQty').value) || 0, c = Number(document.getElementById('purCost').value) || 0, s = Number(document.getElementById('purSell').value) || 0;
+if (!sup || !it || q <= 0) return alert('Fill required fields');
+var ex = db.products.find(function(p) { return p.name.toLowerCase() === it.toLowerCase(); });
+if (ex) { ex.stock += q; if (c > 0) ex.cost = c; if (s > 0) ex.price = s; } else { db.products.unshift({ id: Date.now(), name: it, brand: '', price: s || c, cost: c, stock: q, low: 2, code: '' }); }
+db.purchases.unshift({ id: Date.now(), ymd: ymd(), sup: sup, item: it + ' x' + q, amt: Number((q * c).toFixed(2)), date: new Date().toLocaleDateString() });
+['purSup','purItem','purQty','purCost','purSell'].forEach(function(i) { document.getElementById(i).value = ''; });
+save();
 };
 document.getElementById('saveSet').onclick = function() {
-  db.shop.name = document.getElementById('sName').value.trim() || db.shop.name;
-  db.shop.phone = document.getElementById('sPhone').value.trim() || db.shop.phone;
-  db.shop.cur = document.getElementById('sCur').value.trim() || db.shop.cur;
-  db.shop.desc = document.getElementById('sDesc').value;
-  save(); alert(L[lang].saved);
+db.shop.name = document.getElementById('sName').value.trim() || db.shop.name;
+db.shop.phone = document.getElementById('sPhone').value.trim() || db.shop.phone;
+db.shop.cur = document.getElementById('sCur').value.trim() || db.shop.cur;
+db.shop.desc = document.getElementById('sDesc').value;
+save(); alert(L[lang].saved);
 };
 window.repId = function(id) { var s = db.sales.find(function(x) { return x.id === id; }); if (s) doPrint(rcStr(s)); };
 
 // REPORT
 function setPre(r) {
-  document.querySelectorAll('#rptPre button').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-r') === r); });
-  var now = new Date(), to = ymd(now), from = '';
-  if (r === 'today') from = to;
-  else if (r === 'week') { var d = new Date(); d.setDate(now.getDate() - 6); from = ymd(d); }
-  else if (r === 'month') from = ymd(new Date(now.getFullYear(), now.getMonth(), 1));
-  else if (r === 'year') from = ymd(new Date(now.getFullYear(), 0, 1));
-  document.getElementById('rFrom').value = from;
-  document.getElementById('rTo').value = (r === 'all') ? '' : to;
-  renderRpt();
+document.querySelectorAll('#rptPre button').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-r') === r); });
+var now = new Date(), to = ymd(now), from = '';
+if (r === 'today') from = to;
+else if (r === 'week') { var d = new Date(); d.setDate(now.getDate() - 6); from = ymd(d); }
+else if (r === 'month') from = ymd(new Date(now.getFullYear(), now.getMonth(), 1));
+else if (r === 'year') from = ymd(new Date(now.getFullYear(), 0, 1));
+document.getElementById('rFrom').value = from;
+document.getElementById('rTo').value = (r === 'all') ? '' : to;
+renderRpt();
 }
 document.querySelectorAll('#rptPre button').forEach(function(b) { b.onclick = function() { setPre(this.getAttribute('data-r')); }; });
 document.getElementById('rFrom').onchange = renderRpt;
 document.getElementById('rTo').onchange = renderRpt;
 
 function getRpt() {
-  var from = document.getElementById('rFrom').value, to = document.getElementById('rTo').value;
-  var fn = function(rec) { var d = rec.ymd || ymd(new Date(rec.id)); return (!from || d >= from) && (!to || d <= to); };
-  var sL = db.sales.filter(fn), repL = db.repairs.filter(fn), pL = db.purchases.filter(fn), rL = db.returns.filter(fn);
-  var netS = Math.max(0, sL.reduce(function(s, x) { return s + x.total; }, 0) - rL.reduce(function(s, x) { return s + x.amt; }, 0));
-  var totR = repL.reduce(function(s, x) { return s + (Number(x.fee) || 0); }, 0);
-  var totRP = repL.reduce(function(s, x) { return s + (Number(x.partCost) || 0); }, 0);
-  var netP = Math.max(0, sL.reduce(function(s, x) { return s + (x.profit || 0); }, 0) - rL.reduce(function(s, x) { return s + (x.profitLost || 0); }, 0) + (totR - totRP));
-  var cT = 0, cdT = 0, bT = 0;
-  sL.forEach(function(s) { var a = Number(s.paid !== undefined ? s.paid : s.total) || 0; if (s.mode === 'Card') cdT += a; else if (s.mode === 'Online') bT += a; else cT += a; });
-  repL.forEach(function(r) { var f = Number(r.fee) || 0; if (r.mode === 'Card') cdT += f; else if (r.mode === 'Online') bT += f; else cT += f; });
-  return { sL: sL, repL: repL, totS: netS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
+var from = document.getElementById('rFrom').value, to = document.getElementById('rTo').value;
+var fn = function(rec) { var d = rec.ymd || ymd(new Date(rec.id)); return (!from || d >= from) && (!to || d <= to); };
+var sL = db.sales.filter(fn), repL = db.repairs.filter(fn), pL = db.purchases.filter(fn), rL = db.returns.filter(fn);
+var netS = Math.max(0, sL.reduce(function(s, x) { return s + x.total; }, 0) - rL.reduce(function(s, x) { return s + x.amt; }, 0));
+var totR = repL.reduce(function(s, x) { return s + (Number(x.fee) || 0); }, 0);
+var totRP = repL.reduce(function(s, x) { return s + (Number(x.partCost) || 0); }, 0);
+var netP = Math.max(0, sL.reduce(function(s, x) { return s + (x.profit || 0); }, 0) - rL.reduce(function(s, x) { return s + (x.profitLost || 0); }, 0) + (totR - totRP));
+var cT = 0, cdT = 0, bT = 0;
+sL.forEach(function(s) { var a = Number(s.paid !== undefined ? s.paid : s.total) || 0; if (s.mode === 'Card') cdT += a; else if (s.mode === 'Online') bT += a; else cT += a; });
+repL.forEach(function(r) { var f = Number(r.fee) || 0; if (r.mode === 'Card') cdT += f; else if (r.mode === 'Online') bT += f; else cT += f; });
+return { sL: sL, repL: repL, totS: netS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
 }
 
 function renderRpt() {
-  var d = getRpt();
-  document.getElementById('stSales').textContent = db.shop.cur + d.totS.toFixed(2);
-  document.getElementById('stRep').textContent = db.shop.cur + d.totR.toFixed(2);
-  document.getElementById('stProfit').textContent = db.shop.cur + d.netP.toFixed(2);
-  document.getElementById('stRet').textContent = db.shop.cur + d.totRet.toFixed(2);
-  document.getElementById('stPur').textContent = db.shop.cur + d.totPur.toFixed(2);
-  document.getElementById('stKhata').textContent = db.shop.cur + d.totK.toFixed(2);
-  document.getElementById('rptPay').innerHTML = '<div class="row" style="margin:0;text-align:center"><div><span class="m">' + L[lang].cash + '</span> <b>' + db.shop.cur + d.cT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].card + '</span> <b>' + db.shop.cur + d.cdT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].bank + '</span> <b>' + db.shop.cur + d.bT.toFixed(2) + '</b></div></div>';
-  var sH = d.sL.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">(' + s.mode + ')</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
-  var rH = d.repL.map(function(r) { return '<div class="item"><div><b>[Repair] ' + r.model + '</b> (' + r.cust + ')</div><div><b>' + db.shop.cur + r.fee + '</b> <button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
-  document.getElementById('rptList').innerHTML = (sH + rH) || '<div class="m">' + L[lang].noSale + '</div>';
+var d = getRpt();
+document.getElementById('stSales').textContent = db.shop.cur + d.totS.toFixed(2);
+document.getElementById('stRep').textContent = db.shop.cur + d.totR.toFixed(2);
+document.getElementById('stProfit').textContent = db.shop.cur + d.netP.toFixed(2);
+document.getElementById('stRet').textContent = db.shop.cur + d.totRet.toFixed(2);
+document.getElementById('stPur').textContent = db.shop.cur + d.totPur.toFixed(2);
+document.getElementById('stKhata').textContent = db.shop.cur + d.totK.toFixed(2);
+document.getElementById('rptPay').innerHTML = '<div class="row" style="margin:0;text-align:center"><div><span class="m">' + L[lang].cash + '</span> <b>' + db.shop.cur + d.cT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].card + '</span> <b>' + db.shop.cur + d.cdT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].bank + '</span> <b>' + db.shop.cur + d.bT.toFixed(2) + '</b></div></div>';
+var sH = d.sL.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">(' + s.mode + ')</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
+var rH = d.repL.map(function(r) { return '<div class="item"><div><b>[Repair] ' + r.model + '</b> (' + r.cust + ')</div><div><b>' + db.shop.cur + r.fee + '</b> <button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
+document.getElementById('rptList').innerHTML = (sH + rH) || '<div class="m">' + L[lang].noSale + '</div>';
 }
 
 document.getElementById('printRpt').onclick = function() {
-  var d = getRpt();
-  doPrint(db.shop.name + '\nREPORT\nSales: ' + db.shop.cur + d.totS.toFixed(2) + '\nRepairs: ' + db.shop.cur + d.totR.toFixed(2) + '\nNet Profit: ' + db.shop.cur + d.netP.toFixed(2) + '\nCash: ' + db.shop.cur + d.cT.toFixed(2) + ' | Card: ' + db.shop.cur + d.cdT.toFixed(2) + ' | Bank: ' + db.shop.cur + d.bT.toFixed(2));
+var d = getRpt();
+doPrint(db.shop.name + '\nREPORT\nSales: ' + db.shop.cur + d.totS.toFixed(2) + '\nRepairs: ' + db.shop.cur + d.totR.toFixed(2) + '\nNet Profit: ' + db.shop.cur + d.netP.toFixed(2) + '\nCash: ' + db.shop.cur + d.cT.toFixed(2) + ' | Card: ' + db.shop.cur + d.cdT.toFixed(2) + ' | Bank: ' + db.shop.cur + d.bT.toFixed(2));
 };
 
 function render() {
-  applyLang();
-  document.getElementById('shopTitle').textContent = db.shop.name;
-  renderCart();
-  renderRParts();
+applyLang();
+document.getElementById('shopTitle').textContent = db.shop.name;
+renderCart();
+renderRParts();
 
-  var lowItems = db.products.filter(function(p) { return Number(p.stock) <= ((p.low !== undefined && p.low !== '') ? Number(p.low) : 2); });
-  var alertBox = document.getElementById('lowAlertBox');
-  if (lowItems.length) {
-    alertBox.style.display = 'block';
-    alertBox.textContent = L[lang].lowAlert + ' ' + lowItems.map(function(p) { return p.name + ' (' + p.stock + ')'; }).join(' | ');
-  } else {
-    alertBox.style.display = 'none';
-  }
 
-  var cs = document.getElementById('retSel').value;
-  document.getElementById('retSel').innerHTML = '<option value="">' + L[lang].selProd + '</option>' + db.products.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (' + db.shop.cur + p.price + ')</option>'; }).join('');
-  if (cs) document.getElementById('retSel').value = cs;
+var cs = document.getElementById('retSel').value;
+document.getElementById('retSel').innerHTML = '<option value="">' + L[lang].selProd + '</option>' + db.products.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (' + db.shop.cur + p.price + ')</option>'; }).join('');
+if (cs) document.getElementById('retSel').value = cs;
 
-  document.getElementById('retList').innerHTML = db.returns.map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
+document.getElementById('retList').innerHTML = db.returns.map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
 
-  document.getElementById('prodList').innerHTML = db.products.map(function(p) {
-    var lim = (p.low !== undefined && p.low !== '') ? Number(p.low) : 2;
-    var stBadge = Number(p.stock) <= lim ? '<span class="warn">' + L[lang].stock + ' ' + p.stock + ' · Low</span>' : L[lang].stock + ' ' + p.stock;
-    return '<div class="item"><div><b>' + p.name + '</b>' + (p.brand ? '<br><span class="m">' + p.brand + '</span>' : '') + '<br><span class="m">' + db.shop.cur + p.price + ' · ' + stBadge + '</span></div><div class="act"><button class="btn q" onclick="editP(' + p.id + ')">' + L[lang].editBtn + '</button><button class="btn q" onclick="plusStock(' + p.id + ',10)">Stock +10</button><button class="btn q" onclick="delP(' + p.id + ')">' + L[lang].delBtn + '</button></div></div>';
-  }).join('');
+var PL = {
+ur: { low: 'کم اسٹاک', out: 'اسٹاک ختم', add: '➕ شامل کریں', tot: 'کل پروڈکٹس: ', none: 'کوئی پروڈکٹ نہیں', cost: 'خرید ', code: 'کوڈ ' },
+en: { low: 'Low stock', out: 'Out of stock', add: '➕ Add', tot: 'Total products: ', none: 'No products', cost: 'Cost ', code: 'Code ' },
+es: { low: 'Stock bajo', out: 'Agotado', add: '➕ Añadir', tot: 'Total de productos: ', none: 'Sin productos', cost: 'Coste ', code: 'Código ' } }[lang];
+function pStat(p) { var lim = (p.low !== undefined && p.low !== '') ? Number(p.low) : 2, n = Number(p.stock); return n <= 0 ? 'out' : (n <= lim ? 'low' : 'ok'); }
+var nLow = db.products.filter(function(p) { return pStat(p) === 'low'; }).length, nOut = db.products.filter(function(p) { return pStat(p) === 'out'; }).length;
+var lb = document.getElementById('pLowBtn'), ob = document.getElementById('pOutBtn'), ab = document.getElementById('pAddBtn');
+lb.textContent = PL.low + ' (' + nLow + ')'; lb.className = prodFilter === 'low' ? 'btn' : 'btn sec';
+ob.textContent = PL.out + ' (' + nOut + ')'; ob.className = prodFilter === 'out' ? 'btn' : 'btn sec';
+ab.textContent = PL.add;
+var shown = db.products.filter(function(p) { return !prodFilter || pStat(p) === prodFilter; });
+document.getElementById('prodCount').textContent = PL.tot + db.products.length + (prodFilter ? ' · ' + (prodFilter === 'low' ? PL.low : PL.out) + ': ' + shown.length : '');
+var stT = {ur:['اسٹاک ختم','کم','موجود'],en:['Out of stock','Low','In stock'],es:['Agotado','Bajo','Disponible']}[lang];
+document.getElementById('prodList').innerHTML = shown.map(function(p, k) {
+var st = pStat(p);
+var stBadge = L[lang].stock + ' ' + p.stock + ' · ' + (st === 'out' ? '<span class="warn">' + stT[0] + '</span>' : st === 'low' ? '<span class="warn">' + stT[1] + '</span>' : '<span style="color:var(--acc);font-weight:600">' + stT[2] + '</span>');
+return '<div class="item"><div><b>' + (k + 1) + '. ' + p.name + '</b>' + (p.brand ? '<br><span class="m">' + p.brand + '</span>' : '') + '<br><span class="m">' + db.shop.cur + p.price + (p.cost ? ' · ' + PL.cost + db.shop.cur + p.cost : '') + '</span><br><span class="m">' + stBadge + (p.code ? ' · ' + PL.code + p.code : '') + '</span></div><div class="act"><button class="btn q" onclick="editP(' + p.id + ')">' + L[lang].editBtn + '</button><button class="btn q" onclick="plusStock(' + p.id + ',10)">Stock +10</button><button class="btn q" onclick="delP(' + p.id + ')">' + L[lang].delBtn + '</button></div></div>';
+}).join('') || '<div class="m">' + PL.none + '</div>';
 
-  document.getElementById('repList').innerHTML = db.repairs.map(function(r) {
-    var pb = r.partName ? '<br><span class="m">' + L[lang].part + ' <b>' + r.partName + '</b> (Cost: ' + db.shop.cur + (r.partCost || 0) + ')</span>' : '';
-    return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + (r.done ? L[lang].done : L[lang].pend) + '</button></div></div>';
-  }).join('') || '<div class="m">' + L[lang].noRep + '</div>';
+document.getElementById('repList').innerHTML = db.repairs.map(function(r) {
+var pb = r.partName ? '<br><span class="m">' + L[lang].part + ' <b>' + r.partName + '</b> (Cost: ' + db.shop.cur + (r.partCost || 0) + ')</span>' : '';
+return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + (r.done ? L[lang].done : L[lang].pend) + '</button></div></div>';
+}).join('') || '<div class="m">' + L[lang].noRep + '</div>';
 
-  document.getElementById('khataList').innerHTML = db.khata.map(function(k) { return '<div class="item"><div><b>' + k.cust + '</b> (' + k.phone + ')</div><div><b>' + db.shop.cur + k.amt + '</b> <button class="btn q" onclick="payK(' + k.id + ')">' + L[lang].paid + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noKhata + '</div>';
-  document.getElementById('purList').innerHTML = db.purchases.map(function(p) { return '<div class="item"><div><b>' + p.sup + '</b> - ' + p.item + '</div><b>' + db.shop.cur + p.amt + '</b></div>'; }).join('') || '<div class="m">' + L[lang].noPur + '</div>';
-  renderRpt();
-  document.getElementById('histList').innerHTML = db.sales.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">' + s.date + '</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="startRet(' + s.id + ')">' + L[lang].retBtn + '</button> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noSale + '</div>';
-  document.getElementById('sName').value = db.shop.name;
-  document.getElementById('sPhone').value = db.shop.phone;
-  document.getElementById('sCur').value = db.shop.cur;
-  document.getElementById('sDesc').value = db.shop.desc || '';
+document.getElementById('khataList').innerHTML = db.khata.map(function(k) { return '<div class="item"><div><b>' + k.cust + '</b> (' + k.phone + ')</div><div><b>' + db.shop.cur + k.amt + '</b> <button class="btn q" onclick="payK(' + k.id + ')">' + L[lang].paid + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noKhata + '</div>';
+document.getElementById('purList').innerHTML = db.purchases.map(function(p) { return '<div class="item"><div><b>' + p.sup + '</b> - ' + p.item + '</div><b>' + db.shop.cur + p.amt + '</b></div>'; }).join('') || '<div class="m">' + L[lang].noPur + '</div>';
+renderRpt();
+document.getElementById('histList').innerHTML = db.sales.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">' + s.date + '</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="startRet(' + s.id + ')">' + L[lang].retBtn + '</button> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delSale(' + s.id + ')">' + {ur:'حذف',en:'Delete',es:'Eliminar'}[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noSale + '</div>';
+document.getElementById('sName').value = db.shop.name;
+document.getElementById('sPhone').value = db.shop.phone;
+document.getElementById('sCur').value = db.shop.cur;
+document.getElementById('sDesc').value = db.shop.desc || '';
 }
 
 setPre('today');
 render();
+
+// PRODUCTS: filters and add form
+function showProdForm() { var f = document.getElementById('prodForm'); f.style.display = 'block'; f.scrollIntoView({ block: 'start' }); document.getElementById('pName').focus(); }
+function hideProdForm() { document.getElementById('prodForm').style.display = 'none'; }
+document.getElementById('pAddBtn').onclick = showProdForm;
+document.getElementById('pLowBtn').onclick = function() { prodFilter = prodFilter === 'low' ? '' : 'low'; render(); };
+document.getElementById('pOutBtn').onclick = function() { prodFilter = prodFilter === 'out' ? '' : 'out'; render(); };
+document.getElementById('addProd').addEventListener('click', function() { setTimeout(function() { if (!document.getElementById('pName').value) hideProdForm(); }, 50); });
+document.getElementById('cancelEditBtn').addEventListener('click', hideProdForm);
+var _editP = window.editP; window.editP = function(id) { _editP(id); showProdForm(); };
+
+// BARCODE / IMEI SCAN (camera)
+var scanner = null, lastCode = '', lastT = 0;
+var SM = { ur: ['کیمرہ چل رہا ہے، بارکوڈ سامنے کریں', 'شامل ہو گیا ✓ ', 'یہ کوڈ کسی پروڈکٹ میں نہیں: ', 'کیمرہ نہیں کھلا۔ اجازت دیں اور https لنک سے کھولیں', 'انٹرنیٹ چیک کریں'],
+en: ['Camera is on, show the barcode', 'Added ✓ ', 'No product has this code: ', 'Camera could not open. Allow access and use the https link', 'Check your internet'],
+es: ['Cámara activa, muestra el código', 'Añadido ✓ ', 'Ningún producto tiene este código: ', 'No se pudo abrir la cámara. Permite el acceso y usa el enlace https', 'Revisa tu internet'] };
+function scanMsg(i, extra) { document.getElementById('scanMsg').textContent = SM[lang][i] + (extra || ''); }
+function loadScanLib(cb) {
+if (window.Html5Qrcode) return cb();
+var s = document.createElement('script');
+s.src = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
+s.onload = cb; s.onerror = function() { scanMsg(4); };
+document.head.appendChild(s);
+}
+function onScan(text) {
+var now = Date.now();
+if (text === lastCode && now - lastT < 2500) return;
+lastCode = text; lastT = now;
+var q = text.trim().toLowerCase();
+var p = db.products.find(function(x) { return x.code && String(x.code).trim().toLowerCase() === q; });
+if (p) {
+addCart(p.id); scanMsg(1, p.name);
+try { navigator.vibrate && navigator.vibrate(80); } catch (e) {}
+try { var a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); setTimeout(function() { o.stop(); a.close(); }, 120); } catch (e) {}
+} else scanMsg(2, text);
+}
+function stopScan() {
+document.getElementById('scanModal').style.display = 'none';
+if (scanner) { var s = scanner; scanner = null; s.stop().then(function() { s.clear(); }).catch(function() {}); }
+}
+document.getElementById('scanBtn').onclick = function() {
+document.getElementById('scanModal').style.display = 'flex';
+scanMsg(0);
+loadScanLib(function() {
+scanner = new Html5Qrcode('scanReader');
+scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 140 } }, onScan, function() {})
+.catch(function() { scanMsg(3); scanner = null; });
+});
+};
+document.getElementById('scanClose').onclick = stopScan;
 
 // CLOUD (Supabase)
 var SUPABASE_URL = 'https://aczzzkvdgybxprmoptfj.supabase.co';
@@ -594,82 +689,82 @@ function cacheKey() { return 'mobPOS_v3_' + uid; }
 
 // < اور > کو لکھے گئے متن سے ہٹائیں تاکہ صفحہ خراب نہ ہو
 document.addEventListener('input', function(e) {
-  var el = e.target;
-  if (el.type !== 'password' && /[<>]/.test(el.value)) el.value = el.value.replace(/[<>]/g, '');
+var el = e.target;
+if (el.type !== 'password' && /[<>]/.test(el.value)) el.value = el.value.replace(/[<>]/g, '');
 }, true);
 
 function push() {
-  queue = queue.then(async function() {
-    if (!uid) return;
-    $('sync').textContent = t('saving');
-    var sent = JSON.stringify(db);
-    var r = await sb.from('shop_data').upsert({ user_id: uid, data: JSON.parse(sent), updated_at: new Date().toISOString() });
-    if (r.error) { $('sync').textContent = t('saveFail') + r.error.message; return; }
-    if (sent === JSON.stringify(db)) localStorage.removeItem(cacheKey() + '_dirty');
-    $('sync').textContent = t('cloudOk');
-  }).catch(function() { $('sync').textContent = t('offline'); });
+queue = queue.then(async function() {
+if (!uid) return;
+$('sync').textContent = t('saving');
+var sent = JSON.stringify(db);
+var r = await sb.from('shop_data').upsert({ user_id: uid, data: JSON.parse(sent), updated_at: new Date().toISOString() });
+if (r.error) { $('sync').textContent = t('saveFail') + r.error.message; return; }
+if (sent === JSON.stringify(db)) localStorage.removeItem(cacheKey() + '_dirty');
+$('sync').textContent = t('cloudOk');
+}).catch(function() { $('sync').textContent = t('offline'); });
 }
 window.addEventListener('online', function() { if (uid && localStorage.getItem(cacheKey() + '_dirty')) push(); });
 
 async function start(user) {
-  if (uid === user.id) return;
-  uid = user.id;
-  msg(t('loading'));
-  var cached = localStorage.getItem(cacheKey()), dirty = localStorage.getItem(cacheKey() + '_dirty');
-  var r = await sb.from('shop_data').select('data').eq('user_id', uid).maybeSingle();
-  if (r.error && !cached) { uid = null; msg(t('loadFail') + r.error.message); return; }
-  var old = localStorage.getItem('mobPOS_v3'), upload = false;
-  if (dirty && cached) { db = JSON.parse(cached); upload = true; }
-  else if (r.data) db = r.data.data;
-  else if (cached) db = JSON.parse(cached);
-  else if (old && !localStorage.getItem('mobPOS_imported') && confirm(t('importOld'))) {
-    db = JSON.parse(old); if (!db.returns) db.returns = [];
-    localStorage.setItem('mobPOS_imported', '1'); upload = true;
-  } else db = blankDb();
-  $('auth').style.display = 'none';
-  if (upload) save(); else { localStorage.setItem(cacheKey(), JSON.stringify(db)); render(); }
+if (uid === user.id) return;
+uid = user.id;
+msg(t('loading'));
+var cached = localStorage.getItem(cacheKey()), dirty = localStorage.getItem(cacheKey() + '_dirty');
+var r = await sb.from('shop_data').select('data').eq('user_id', uid).maybeSingle();
+if (r.error && !cached) { uid = null; msg(t('loadFail') + r.error.message); return; }
+var old = localStorage.getItem('mobPOS_v3'), upload = false;
+if (dirty && cached) { db = JSON.parse(cached); upload = true; }
+else if (r.data) db = r.data.data;
+else if (cached) db = JSON.parse(cached);
+else if (old && !localStorage.getItem('mobPOS_imported') && confirm(t('importOld'))) {
+db = JSON.parse(old); if (!db.returns) db.returns = [];
+localStorage.setItem('mobPOS_imported', '1'); upload = true;
+} else db = blankDb();
+$('auth').style.display = 'none';
+if (upload) save(); else { localStorage.setItem(cacheKey(), JSON.stringify(db)); render(); }
 }
 
 function creds() {
-  var email = $('aEmail').value.trim(), password = $('aPass').value;
-  if (!sb) { msg(t('noNet')); return null; }
-  if (!email || password.length < 6) { msg(t('needCreds')); return null; }
-  return { email: email, password: password };
+var email = $('aEmail').value.trim(), password = $('aPass').value;
+if (!sb) { msg(t('noNet')); return null; }
+if (!email || password.length < 6) { msg(t('needCreds')); return null; }
+return { email: email, password: password };
 }
 function pageUrl() { return location.protocol.indexOf('http') === 0 ? location.origin + location.pathname : undefined; }
 
 function connect() {
-  if (!window.supabase) { msg(t('noNet')); return; }
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  sb.auth.onAuthStateChange(function(event, session) {
-    setTimeout(async function() {
-      if (event === 'PASSWORD_RECOVERY') {
-        var p = prompt(t('newPass'));
-        if (p) { var r = await sb.auth.updateUser({ password: p }); alert(r.error ? r.error.message : t('passOk')); }
-      }
-      if (session) start(session.user);
-    }, 0);
-  });
+if (!window.supabase) { msg(t('noNet')); return; }
+sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+sb.auth.onAuthStateChange(function(event, session) {
+setTimeout(async function() {
+if (event === 'PASSWORD_RECOVERY') {
+var p = prompt(t('newPass'));
+if (p) { var r = await sb.auth.updateUser({ password: p }); alert(r.error ? r.error.message : t('passOk')); }
+}
+if (session) start(session.user);
+}, 0);
+});
 }
 $('aLang').value = lang;
 $('aLang').onchange = function() { lang = this.value; localStorage.setItem('mobPOS_lang', lang); msg(''); render(); $('aLang').value = lang; };
 $('aIn').onclick = async function() { var c = creds(); if (!c) return; msg(t('wait')); var r = await sb.auth.signInWithPassword(c); if (r.error) msg(r.error.message); };
 $('aUp').onclick = async function() {
-  var c = creds(); if (!c) return;
-  msg(t('wait'));
-  var r = await sb.auth.signUp({ email: c.email, password: c.password, options: { emailRedirectTo: pageUrl() } });
-  msg(r.error ? r.error.message : (r.data.session ? '' : t('checkMail')));
+var c = creds(); if (!c) return;
+msg(t('wait'));
+var r = await sb.auth.signUp({ email: c.email, password: c.password, options: { emailRedirectTo: pageUrl() } });
+msg(r.error ? r.error.message : (r.data.session ? '' : t('checkMail')));
 };
 $('aForgot').onclick = async function() {
-  var email = $('aEmail').value.trim();
-  if (!sb || !email) { msg(t('needMail')); return; }
-  var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: pageUrl() });
-  msg(r.error ? r.error.message : t('resetSent'));
+var email = $('aEmail').value.trim();
+if (!sb || !email) { msg(t('needMail')); return; }
+var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: pageUrl() });
+msg(r.error ? r.error.message : t('resetSent'));
 };
 $('logout').onclick = async function() {
-  await queue;
-  if (localStorage.getItem(cacheKey() + '_dirty') && !confirm(t('unsent'))) return;
-  await sb.auth.signOut(); location.reload();
+await queue;
+if (localStorage.getItem(cacheKey() + '_dirty') && !confirm(t('unsent'))) return;
+await sb.auth.signOut(); location.reload();
 };
 window.addEventListener('unhandledrejection', function() { msg(t('noServer')); });
 connect();

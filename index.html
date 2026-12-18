@@ -142,7 +142,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 
 <section id="prod">
 <div class="card">
-<div class="row" style="margin:0"><button class="btn sec" id="pLowBtn"></button><button class="btn sec" id="pOutBtn"></button><button class="btn" id="pAddBtn"></button></div>
+<div class="row" style="margin:0"><button class="btn" id="pAllBtn"></button><button class="btn sec" id="pLowBtn"></button><button class="btn sec" id="pOutBtn"></button><button class="btn" id="pAddBtn"></button></div>
 <div class="m" id="prodCount" style="font-weight:700;margin-top:8px"></div>
 </div>
 <div class="card" id="prodForm" style="display:none">
@@ -584,12 +584,13 @@ if (cs) document.getElementById('retSel').value = cs;
 document.getElementById('retList').innerHTML = db.returns.map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
 
 var PL = {
-ur: { low: 'کم اسٹاک', out: 'اسٹاک ختم', add: '➕ شامل کریں', tot: 'کل پروڈکٹس: ', none: 'کوئی پروڈکٹ نہیں', cost: 'خرید ', code: 'کوڈ ' },
-en: { low: 'Low stock', out: 'Out of stock', add: '➕ Add', tot: 'Total products: ', none: 'No products', cost: 'Cost ', code: 'Code ' },
-es: { low: 'Stock bajo', out: 'Agotado', add: '➕ Añadir', tot: 'Total de productos: ', none: 'Sin productos', cost: 'Coste ', code: 'Código ' } }[lang];
+ur: { all: 'سب', low: 'کم اسٹاک', out: 'اسٹاک ختم', add: '➕ شامل کریں', tot: 'کل پروڈکٹس: ', none: 'کوئی پروڈکٹ نہیں', cost: 'خرید ', code: 'کوڈ ' },
+en: { all: 'All', low: 'Low stock', out: 'Out of stock', add: '➕ Add', tot: 'Total products: ', none: 'No products', cost: 'Cost ', code: 'Code ' },
+es: { all: 'Todos', low: 'Stock bajo', out: 'Agotado', add: '➕ Añadir', tot: 'Total de productos: ', none: 'Sin productos', cost: 'Coste ', code: 'Código ' } }[lang];
 function pStat(p) { var lim = (p.low !== undefined && p.low !== '') ? Number(p.low) : 2, n = Number(p.stock); return n <= 0 ? 'out' : (n <= lim ? 'low' : 'ok'); }
 var nLow = db.products.filter(function(p) { return pStat(p) === 'low'; }).length, nOut = db.products.filter(function(p) { return pStat(p) === 'out'; }).length;
 var lb = document.getElementById('pLowBtn'), ob = document.getElementById('pOutBtn'), ab = document.getElementById('pAddBtn');
+var al = document.getElementById('pAllBtn'); al.textContent = PL.all + ' (' + db.products.length + ')'; al.className = prodFilter ? 'btn sec' : 'btn';
 lb.textContent = PL.low + ' (' + nLow + ')'; lb.className = prodFilter === 'low' ? 'btn' : 'btn sec';
 ob.textContent = PL.out + ' (' + nOut + ')'; ob.className = prodFilter === 'out' ? 'btn' : 'btn sec';
 ab.textContent = PL.add;
@@ -624,6 +625,7 @@ render();
 function showProdForm() { var f = document.getElementById('prodForm'); f.style.display = 'block'; f.scrollIntoView({ block: 'start' }); document.getElementById('pName').focus(); }
 function hideProdForm() { document.getElementById('prodForm').style.display = 'none'; }
 document.getElementById('pAddBtn').onclick = showProdForm;
+document.getElementById('pAllBtn').onclick = function() { prodFilter = ''; render(); };
 document.getElementById('pLowBtn').onclick = function() { prodFilter = prodFilter === 'low' ? '' : 'low'; render(); };
 document.getElementById('pOutBtn').onclick = function() { prodFilter = prodFilter === 'out' ? '' : 'out'; render(); };
 document.getElementById('addProd').addEventListener('click', function() { setTimeout(function() { if (!document.getElementById('pName').value) hideProdForm(); }, 50); });

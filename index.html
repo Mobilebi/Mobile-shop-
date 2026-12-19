@@ -75,6 +75,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <aside>
 <button class="btn q" id="logout" data-en="Log out" data-es="Salir" data-ur="لاگ آؤٹ">Log out</button>
 <div class="m" id="sync"></div>
+<div class="m" style="font-size:11px;opacity:.6">v10 · 19 Dec</div>
 <h1 id="shopTitle">موبائل شاپ بلنگ</h1>
 <select id="langSel"><option value="ur">اردو</option><option value="en">English</option><option value="es">Español</option></select>
 <select id="menuDrop">
@@ -133,8 +134,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <div class="row"><input id="retRef" type="number" step="0.01" data-pur="واپس رقم € *" data-pen="Refund € *" data-pes="Devolución € *"><input id="retCust" data-pur="گاہک" data-pen="Customer" data-pes="Cliente"></div>
 <div class="row"><input id="retRsn" data-pur="وجہ" data-pen="Reason" data-pes="Motivo"></div>
 <div class="row">
-<button class="btn bad" id="saveRet" data-ur="واپسی درج کریں" data-en="Save Return" data-es="Guardar Devolución">واپسی درج کریں</button>
-<button class="btn sec" id="printRet" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
+<button class="btn bad" id="printRet" data-ur="واپسی درج کریں اور پرنٹ" data-en="Return & Print" data-es="Devolver e Imprimir">واپسی درج کریں اور پرنٹ</button>
 </div>
 </div>
 <div class="card" id="retList"></div>
@@ -148,6 +148,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <div class="card" id="prodForm" style="display:none">
 <input type="hidden" id="editProdId">
 <div class="row"><input id="pName" data-pur="پروڈکٹ نام *" data-pen="Product *" data-pes="Producto *"><input id="pBrand" data-pur="برانڈ / تفصیل" data-pen="Brand / Details" data-pes="Marca / Detalle"></div>
+<div class="row"><input id="pModels" data-pur="کن ماڈلز میں لگتی ہے (مثلاً A15 4G, A15 5G, A16)" data-pen="Fits models (e.g. A15 4G, A15 5G, A16)" data-pes="Modelos compatibles (ej. A15 4G, A15 5G, A16)"></div>
 <div class="row">
 <input id="pPrice" type="number" step="0.01" data-pur="فروخت قیمت € *" data-pen="Selling price € *" data-pes="Precio venta € *">
 <input id="pCost" type="number" step="0.01" data-pur="خرید قیمت €" data-pen="Cost price €" data-pes="Precio coste €">
@@ -185,8 +186,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <select id="rMode"><option value="Cash" data-ur="کیش" data-en="Cash" data-es="Efectivo">کیش</option><option value="Card" data-ur="کارڈ" data-en="Card" data-es="Tarjeta">کارڈ</option><option value="Online" data-ur="آن لائن" data-en="Online" data-es="Banco">آن لائن</option></select>
 </div>
 <div class="row">
-<button class="btn" id="addRep" data-ur="محفوظ کریں" data-en="Save Repair" data-es="Guardar">محفوظ کریں</button>
-<button class="btn sec" id="printRep" data-ur="محفوظ اور پرنٹ" data-en="Save & Print" data-es="Guardar e Imprimir">محفوظ اور پرنٹ</button>
+<button class="btn" id="printRep" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button>
 </div>
 </div>
 <div class="card" id="repList"></div>
@@ -240,6 +240,13 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <div class="row"><textarea id="sDesc" data-pur="رسید نوٹ..." data-pen="Footer note..." data-pes="Nota al pie..."></textarea></div>
 <button class="btn" id="saveSet" data-ur="محفوظ کریں" data-en="Save" data-es="Guardar">محفوظ کریں</button>
 </div>
+<div class="card">
+<b data-ur="بیک اپ" data-en="Backup" data-es="Copia de seguridad">Backup</b>
+<div class="m" data-ur="سارا ڈیٹا (پروڈکٹس، بل، ریپیئر، ادھار وغیرہ) ایک فائل میں کمپیوٹر پر محفوظ کریں، اور بعد میں اسی فائل سے واپس لائیں۔" data-en="Save all data (products, bills, repairs, credit...) to a file on this computer, and restore it later from that file." data-es="Guarda todos los datos en un archivo de este equipo y restáuralos después desde ese archivo.">Save all data to a file.</div>
+<div class="row"><button class="btn" id="bkSave" data-ur="⬇ بیک اپ فائل محفوظ کریں" data-en="⬇ Download backup file" data-es="⬇ Descargar copia">⬇ Download backup file</button></div>
+<div class="row"><button class="btn sec" id="bkLoad" data-ur="⬆ فائل سے ڈیٹا واپس لائیں" data-en="⬆ Restore from file" data-es="⬆ Restaurar desde archivo">⬆ Restore from file</button></div>
+<input type="file" id="bkFile" accept=".json,application/json" style="display:none">
+</div>
 </section>
 </main>
 </div>
@@ -285,15 +292,28 @@ document.getElementById('menuDrop').onchange = function(e) { openTab(e.target.va
 document.querySelectorAll('#nav button').forEach(function(b) { b.onclick = function() { openTab(this.getAttribute('data-t')); }; });
 document.getElementById('langSel').onchange = function(e) { lang = e.target.value; localStorage.setItem('mobPOS_lang', lang); applyLang(); render(); };
 
+// matches all search words inside the base text plus ONE compatible-model entry (so "A16 5G" does not match A16 4G + A15 5G)
+function matchP(p, words) {
+var base = (p.name + ' ' + (p.brand || '') + ' ' + (p.code || '')).toLowerCase();
+var ms = [];
+(p.models || '').toLowerCase().split(/[,;\n|،؛\/]+/).forEach(function(part) {
+var cur = [];
+part.split(/\s+/).filter(Boolean).forEach(function(w) { cur.push(w); if (/^(2g|3g|4g|5g|lte)$/.test(w)) { ms.push(cur.join(' ')); cur = []; } });
+if (cur.length) ms.push(cur.join(' '));
+});
+if (!ms.length) ms = [''];
+return ms.some(function(m) { var txt = base + ' ' + m; return words.every(function(w) { return txt.indexOf(w) > -1; }); });
+}
 // BILL
 document.getElementById('sBox').oninput = function() {
 var q = this.value.toLowerCase().trim(), box = document.getElementById('sRes');
 if (!q) { box.style.display = 'none'; return; }
 var ex = db.products.find(function(p) { return p.code && p.code.toLowerCase() === q; });
 if (ex && q.length >= 3) { addCart(ex.id); this.value = ''; box.style.display = 'none'; return; }
-var list = db.products.filter(function(p) { return p.name.toLowerCase().indexOf(q) > -1 || (p.code && p.code.toLowerCase().indexOf(q) > -1); });
+var qw = q.split(/\s+/).filter(Boolean);
+var list = db.products.filter(function(p) { return matchP(p, qw); });
 box.style.display = 'block';
-box.innerHTML = list.map(function(p) { return '<div class="item"><b>' + p.name + ' (' + p.stock + ')</b><button class="btn q" onclick="pickP(' + p.id + ')">+ ' + db.shop.cur + p.price + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
+box.innerHTML = list.map(function(p) { return '<div class="item"><div><b>' + p.name + ' (' + p.stock + ')</b>' + (p.models ? '<br><span class="m">' + p.models + '</span>' : '') + '</div><button class="btn q" onclick="pickP(' + p.id + ')">+ ' + db.shop.cur + p.price + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
 };
 window.pickP = function(id) { addCart(id); document.getElementById('sBox').value = ''; document.getElementById('sRes').style.display = 'none'; };
 function addCart(id) {
@@ -390,13 +410,12 @@ window.pRetSlip = function(id) {
 var r = db.returns.find(function(x) { return x.id === id; });
 if (r) doPrint(db.shop.name + '\nRETURN #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nItem: ' + r.prodName + ' x' + r.qty + '\nRefund: ' + db.shop.cur + r.amt);
 };
-document.getElementById('saveRet').onclick = function() { addRet(false); };
 document.getElementById('printRet').onclick = function() { addRet(true); };
 
 // PRODUCTS: ADD, EDIT, +10, DELETE
 function resetPForm() {
 document.getElementById('editProdId').value = '';
-['pName','pBrand','pPrice','pCost','pStock','pLow','pCode'].forEach(function(i) { document.getElementById(i).value = ''; });
+['pName','pBrand','pModels','pPrice','pCost','pStock','pLow','pCode'].forEach(function(i) { document.getElementById(i).value = ''; });
 document.getElementById('cancelEditBtn').style.display = 'none';
 document.getElementById('addProd').textContent = L[lang].addBtn;
 }
@@ -407,6 +426,7 @@ if (!p) return;
 document.getElementById('editProdId').value = p.id;
 document.getElementById('pName').value = p.name;
 document.getElementById('pBrand').value = p.brand || '';
+document.getElementById('pModels').value = p.models || '';
 document.getElementById('pPrice').value = p.price;
 document.getElementById('pCost').value = p.cost || '';
 document.getElementById('pStock').value = p.stock;
@@ -425,9 +445,9 @@ if (!n || !pr) return alert('Name & Price required');
 var lv = document.getElementById('pLow').value, eid = Number(document.getElementById('editProdId').value);
 if (eid) {
 var ex = db.products.find(function(x) { return x.id === eid; });
-if (ex) { ex.name = n; ex.brand = document.getElementById('pBrand').value.trim(); ex.price = pr; ex.cost = Number(document.getElementById('pCost').value) || 0; ex.stock = Number(document.getElementById('pStock').value) || 0; ex.low = lv === '' ? 2 : Number(lv); ex.code = document.getElementById('pCode').value.trim(); }
+if (ex) { ex.name = n; ex.brand = document.getElementById('pBrand').value.trim(); ex.models = document.getElementById('pModels').value.trim(); ex.price = pr; ex.cost = Number(document.getElementById('pCost').value) || 0; ex.stock = Number(document.getElementById('pStock').value) || 0; ex.low = lv === '' ? 2 : Number(lv); ex.code = document.getElementById('pCode').value.trim(); }
 } else {
-db.products.unshift({ id: Date.now(), name: n, brand: document.getElementById('pBrand').value.trim(), price: pr, cost: Number(document.getElementById('pCost').value) || 0, stock: Number(document.getElementById('pStock').value) || 0, low: lv === '' ? 2 : Number(lv), code: document.getElementById('pCode').value.trim() });
+db.products.unshift({ id: Date.now(), name: n, brand: document.getElementById('pBrand').value.trim(), models: document.getElementById('pModels').value.trim(), price: pr, cost: Number(document.getElementById('pCost').value) || 0, stock: Number(document.getElementById('pStock').value) || 0, low: lv === '' ? 2 : Number(lv), code: document.getElementById('pCode').value.trim() });
 }
 resetPForm();
 save();
@@ -445,9 +465,9 @@ var mq = document.getElementById('rModel').value.toLowerCase().trim(), pq = docu
 var q = pq || mq;
 if (!q) { box.style.display = 'none'; return; }
 var words = q.split(/\s+/).filter(Boolean);
-var list = db.products.filter(function(p) { var txt = (p.name + ' ' + (p.brand || '') + ' ' + (p.code || '')).toLowerCase(); return words.every(function(w) { return txt.indexOf(w) > -1; }); });
+var list = db.products.filter(function(p) { return matchP(p, words); });
 box.style.display = 'block';
-box.innerHTML = list.map(function(p) { return '<div class="item" style="padding:5px 0"><div><b>' + p.name + '</b> <span class="m">(' + L[lang].stock + ' ' + p.stock + ' | ' + db.shop.cur + (p.cost || p.price || 0) + ')</span></div><button class="btn q" type="button" onclick="pickPart(' + p.id + ')">' + L[lang].pick + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
+box.innerHTML = list.map(function(p) { return '<div class="item" style="padding:5px 0"><div><b>' + p.name + '</b> <span class="m">(' + L[lang].stock + ' ' + p.stock + ' | ' + db.shop.cur + (p.price || p.cost || 0) + ')</span></div><button class="btn q" type="button" onclick="pickPart(' + p.id + ')">' + L[lang].pick + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noMatch + '</div>';
 }
 document.getElementById('rModel').oninput = filterParts;
 document.getElementById('rPSearch').oninput = filterParts;
@@ -456,7 +476,7 @@ window.pickPart = function(pid) {
 var p = db.products.find(function(x) { return x.id === pid; });
 if (!p || p.stock <= 0) return alert('Out of stock!');
 if (rParts.filter(function(x) { return x.pid === pid; }).length >= p.stock) return alert('No more stock!');
-rParts.push({ uid: Date.now() + Math.random(), pid: p.id, name: p.name, cost: Number(p.cost || p.price || 0) });
+rParts.push({ uid: Date.now() + Math.random(), pid: p.id, name: p.name, cost: Number(p.cost || p.price || 0), price: Number(p.price || p.cost || 0) });
 document.getElementById('rPSearch').value = '';
 document.getElementById('rPRes').style.display = 'none';
 renderRParts();
@@ -464,7 +484,7 @@ renderRParts();
 document.getElementById('addCPBtn').onclick = function() {
 var n = document.getElementById('rCPName').value.trim(), c = Number(document.getElementById('rCPCost').value) || 0;
 if (!n) return alert('Enter part name');
-rParts.push({ uid: Date.now() + Math.random(), pid: null, name: n, cost: c });
+rParts.push({ uid: Date.now() + Math.random(), pid: null, name: n, cost: c, price: c });
 document.getElementById('rCPName').value = '';
 document.getElementById('rCPCost').value = '';
 renderRParts();
@@ -473,16 +493,17 @@ window.remRPart = function(uid) { rParts = rParts.filter(function(x) { return x.
 function renderRParts() {
 var box = document.getElementById('rPartsBox');
 if (!rParts.length) { box.innerHTML = ''; return; }
-var tot = rParts.reduce(function(s, x) { return s + x.cost; }, 0);
-box.innerHTML = rParts.map(function(pt) { return '<div class="item" style="padding:4px 0"><span><b>' + pt.name + '</b>' + (pt.pid ? ' <span class="m">[Stock]</span>' : '') + '</span><span><b>' + db.shop.cur + pt.cost.toFixed(2) + '</b> <button class="btn q" type="button" onclick="remRPart(' + pt.uid + ')">✕</button></span></div>'; }).join('') + '<div class="m" style="text-align:end;margin-top:4px"><b>' + L[lang].pCost + ' ' + db.shop.cur + tot.toFixed(2) + '</b></div>';
+var tot = rParts.reduce(function(s, x) { return s + x.price; }, 0);
+box.innerHTML = rParts.map(function(pt) { return '<div class="item" style="padding:4px 0"><span><b>' + pt.name + '</b>' + (pt.pid ? ' <span class="m">[Stock]</span>' : '') + '</span><span><b>' + db.shop.cur + pt.price.toFixed(2) + '</b> <button class="btn q" type="button" onclick="remRPart(' + pt.uid + ')">✕</button></span></div>'; }).join('') + '<div class="m" style="text-align:end;margin-top:4px"><b>' + L[lang].pCost + ' ' + db.shop.cur + tot.toFixed(2) + '</b></div>';
 }
 function addRep(pr) {
 var c = document.getElementById('rCust').value.trim(), m = document.getElementById('rModel').value.trim();
 if (!c || !m) return alert('Customer & Model required');
 rParts.forEach(function(pt) { if (pt.pid) { var inv = db.products.find(function(x) { return x.id === pt.pid; }); if (inv && inv.stock > 0) inv.stock -= 1; } });
 var pCost = Number(rParts.reduce(function(s, x) { return s + x.cost; }, 0).toFixed(2));
-var pSum = rParts.map(function(x) { return x.name + ' (' + db.shop.cur + x.cost + ')'; }).join(', ');
-var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
+var pSale = Number(rParts.reduce(function(s, x) { return s + x.price; }, 0).toFixed(2));
+var pSum = rParts.map(function(x) { return x.name + ' (' + db.shop.cur + x.price + ')'; }).join(', ');
+var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, partSale: pSale, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
 db.repairs.unshift(r);
 rParts = [];
 ['rCust','rPhone','rModel','rFault','rPSearch','rCPName','rCPCost','rFee'].forEach(function(i) { document.getElementById(i).value = ''; });
@@ -497,8 +518,13 @@ if (!r) return;
 var note = db.shop.desc ? '\n----------------\n' + db.shop.desc : '';
 doPrint(db.shop.name + ' (' + db.shop.phone + ')\nREPAIR #' + String(r.id).slice(-5) + '\n' + r.date + '\nCustomer: ' + r.cust + '\nModel: ' + r.model + '\nFault: ' + r.fault + (r.partName ? '\nParts: ' + r.partName : '') + '\nCharges: ' + db.shop.cur + r.fee + ' (' + (r.mode || 'Cash') + ')' + note);
 };
-window.togRep = function(id) { var r = db.repairs.find(function(x) { return x.id === id; }); if (r) r.done = !r.done; save(); };
-document.getElementById('addRep').onclick = function() { addRep(false); };
+window.togRep = function(id) {
+var r = db.repairs.find(function(x) { return x.id === id; });
+if (!r) return;
+var M = { ur: 'یہ ریپیئر مکمل کر کے فہرست سے ہٹا دیں؟ (آمدنی رپورٹ میں رہے گی)', en: 'Mark this repair as done and remove it from the list? (Income stays in reports)', es: '¿Marcar como hecha y quitar de la lista? (El ingreso queda en informes)' };
+if (!r.done && !confirm(M[lang])) return;
+r.done = !r.done; r.doneYmd = r.done ? ymd() : undefined; save();
+};
 document.getElementById('printRep').onclick = function() { addRep(true); };
 
 // KHATA, PURCHASES, SETTINGS
@@ -537,18 +563,23 @@ document.querySelectorAll('#rptPre button').forEach(function(b) { b.onclick = fu
 document.getElementById('rFrom').onchange = renderRpt;
 document.getElementById('rTo').onchange = renderRpt;
 
+function partPart(x) { var fee = Number(x.fee) || 0, ps = Number(x.partSale !== undefined ? x.partSale : x.partCost) || 0; return Math.min(fee, ps); }
 function getRpt() {
 var from = document.getElementById('rFrom').value, to = document.getElementById('rTo').value;
 var fn = function(rec) { var d = rec.ymd || ymd(new Date(rec.id)); return (!from || d >= from) && (!to || d <= to); };
 var sL = db.sales.filter(fn), repL = db.repairs.filter(fn), pL = db.purchases.filter(fn), rL = db.returns.filter(fn);
 var netS = Math.max(0, sL.reduce(function(s, x) { return s + x.total; }, 0) - rL.reduce(function(s, x) { return s + x.amt; }, 0));
-var totR = repL.reduce(function(s, x) { return s + (Number(x.fee) || 0); }, 0);
+var _netS = netS;
+// parts price counts as Sales; only the rest of the fee counts as Repairs
+var totFee = repL.reduce(function(s, x) { return s + (Number(x.fee) || 0); }, 0);
+var totRPS = repL.reduce(function(s, x) { return s + partPart(x); }, 0);
+var totR = totFee - totRPS;
 var totRP = repL.reduce(function(s, x) { return s + (Number(x.partCost) || 0); }, 0);
-var netP = Math.max(0, sL.reduce(function(s, x) { return s + (x.profit || 0); }, 0) - rL.reduce(function(s, x) { return s + (x.profitLost || 0); }, 0) + (totR - totRP));
+var netP = Math.max(0, sL.reduce(function(s, x) { return s + (x.profit || 0); }, 0) - rL.reduce(function(s, x) { return s + (x.profitLost || 0); }, 0) + (totFee - totRP));
 var cT = 0, cdT = 0, bT = 0;
 sL.forEach(function(s) { var a = Number(s.paid !== undefined ? s.paid : s.total) || 0; if (s.mode === 'Card') cdT += a; else if (s.mode === 'Online') bT += a; else cT += a; });
 repL.forEach(function(r) { var f = Number(r.fee) || 0; if (r.mode === 'Card') cdT += f; else if (r.mode === 'Online') bT += f; else cT += f; });
-return { sL: sL, repL: repL, totS: netS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
+return { sL: sL, repL: repL, totS: _netS + totRPS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
 }
 
 function renderRpt() {
@@ -560,9 +591,9 @@ document.getElementById('stRet').textContent = db.shop.cur + d.totRet.toFixed(2)
 document.getElementById('stPur').textContent = db.shop.cur + d.totPur.toFixed(2);
 document.getElementById('stKhata').textContent = db.shop.cur + d.totK.toFixed(2);
 document.getElementById('rptPay').innerHTML = '<div class="row" style="margin:0;text-align:center"><div><span class="m">' + L[lang].cash + '</span> <b>' + db.shop.cur + d.cT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].card + '</span> <b>' + db.shop.cur + d.cdT.toFixed(2) + '</b></div><div><span class="m">' + L[lang].bank + '</span> <b>' + db.shop.cur + d.bT.toFixed(2) + '</b></div></div>';
-var sH = d.sL.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">(' + s.mode + ')</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
-var rH = d.repL.map(function(r) { return '<div class="item"><div><b>[Repair] ' + r.model + '</b> (' + r.cust + ')</div><div><b>' + db.shop.cur + r.fee + '</b> <button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('');
-document.getElementById('rptList').innerHTML = (sH + rH) || '<div class="m">' + L[lang].noSale + '</div>';
+var sH = d.sL.map(function(s) { return '<div class="item"><div><b>' + (s.cust || '[Bill]') + '</b> <span class="m">(' + s.mode + ')</span></div><div><b>' + db.shop.cur + s.total + '</b> ' + (s.stub ? '' : '<button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button>') + '</div></div>'; }).join('');
+var rH = d.repL.map(function(r) { return '<div class="item"><div><b>[Repair] ' + (r.model || '') + '</b> ' + (r.cust ? '(' + r.cust + ')' : '') + ' <span class="m">' + (partPart(r) ? {ur:'پرزہ',en:'Part',es:'Pieza'}[lang] + ' ' + db.shop.cur + partPart(r) + ' + ' : '') + db.shop.cur + (Number(r.fee) - partPart(r)).toFixed(2) + '</span></div><div><b>' + db.shop.cur + r.fee + '</b> ' + (r.stub ? '' : '<button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button>') + '</div></div>'; }).join('');
+document.getElementById('rptList').style.display = 'none'; // report = totals only; today's bills and repairs are in History
 }
 
 document.getElementById('printRpt').onclick = function() {
@@ -570,7 +601,24 @@ var d = getRpt();
 doPrint(db.shop.name + '\nREPORT\nSales: ' + db.shop.cur + d.totS.toFixed(2) + '\nRepairs: ' + db.shop.cur + d.totR.toFixed(2) + '\nNet Profit: ' + db.shop.cur + d.netP.toFixed(2) + '\nCash: ' + db.shop.cur + d.cT.toFixed(2) + ' | Card: ' + db.shop.cur + d.cdT.toFixed(2) + ' | Bank: ' + db.shop.cur + d.bT.toFixed(2));
 };
 
+// done repairs: after one day only numbers stay (no names/details), so reports keep the income
+function purgeDone() {
+var today = ymd(), ch = false;
+db.repairs.forEach(function(r) {
+if (r.done && !r.stub && (r.doneYmd || r.ymd || today) < today) {
+r.cust = ''; r.phone = ''; r.model = ''; r.fault = ''; r.partName = ''; r.stub = true; ch = true;
+}
+});
+db.sales.forEach(function(x) {
+if (!x.stub && (x.ymd || today) < today) { x.cust = ''; x.phone = ''; x.items = []; x.stub = true; ch = true; }
+});
+db.returns.forEach(function(x) {
+if (!x.stub && (x.ymd || today) < today) { x.prodName = ''; x.cust = ''; x.reason = ''; x.stub = true; ch = true; }
+});
+return ch;
+}
 function render() {
+if (purgeDone()) setTimeout(save, 0);
 applyLang();
 document.getElementById('shopTitle').textContent = db.shop.name;
 renderCart();
@@ -581,7 +629,7 @@ var cs = document.getElementById('retSel').value;
 document.getElementById('retSel').innerHTML = '<option value="">' + L[lang].selProd + '</option>' + db.products.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (' + db.shop.cur + p.price + ')</option>'; }).join('');
 if (cs) document.getElementById('retSel').value = cs;
 
-document.getElementById('retList').innerHTML = db.returns.map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
+document.getElementById('retList').innerHTML = db.returns.filter(function(r) { return !r.stub; }).map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
 
 var PL = {
 ur: { all: 'سب', low: 'کم اسٹاک', out: 'اسٹاک ختم', add: '➕ شامل کریں', tot: 'کل پروڈکٹس: ', none: 'کوئی پروڈکٹ نہیں', cost: 'خرید ', code: 'کوڈ ' },
@@ -600,18 +648,21 @@ var stT = {ur:['اسٹاک ختم','کم','موجود'],en:['Out of stock','Low'
 document.getElementById('prodList').innerHTML = shown.map(function(p, k) {
 var st = pStat(p);
 var stBadge = L[lang].stock + ' ' + p.stock + ' · ' + (st === 'out' ? '<span class="warn">' + stT[0] + '</span>' : st === 'low' ? '<span class="warn">' + stT[1] + '</span>' : '<span style="color:var(--acc);font-weight:600">' + stT[2] + '</span>');
-return '<div class="item"><div><b>' + (k + 1) + '. ' + p.name + '</b>' + (p.brand ? '<br><span class="m">' + p.brand + '</span>' : '') + '<br><span class="m">' + db.shop.cur + p.price + (p.cost ? ' · ' + PL.cost + db.shop.cur + p.cost : '') + '</span><br><span class="m">' + stBadge + (p.code ? ' · ' + PL.code + p.code : '') + '</span></div><div class="act"><button class="btn q" onclick="editP(' + p.id + ')">' + L[lang].editBtn + '</button><button class="btn q" onclick="plusStock(' + p.id + ',10)">Stock +10</button><button class="btn q" onclick="delP(' + p.id + ')">' + L[lang].delBtn + '</button></div></div>';
+return '<div class="item"><div><b>' + (k + 1) + '. ' + p.name + '</b>' + (p.brand ? '<br><span class="m">' + p.brand + '</span>' : '') + (p.models ? '<br><span class="m">📱 ' + p.models + '</span>' : '') + '<br><span class="m">' + db.shop.cur + p.price + (p.cost ? ' · ' + PL.cost + db.shop.cur + p.cost : '') + '</span><br><span class="m">' + stBadge + (p.code ? ' · ' + PL.code + p.code : '') + '</span></div><div class="act"><button class="btn q" onclick="editP(' + p.id + ')">' + L[lang].editBtn + '</button><button class="btn q" onclick="plusStock(' + p.id + ',10)">Stock +10</button><button class="btn q" onclick="delP(' + p.id + ')">' + L[lang].delBtn + '</button></div></div>';
 }).join('') || '<div class="m">' + PL.none + '</div>';
 
-document.getElementById('repList').innerHTML = db.repairs.map(function(r) {
+var pendR = db.repairs.filter(function(r) { return !r.done; });
+document.getElementById('repList').innerHTML = (pendR.length ? '<div class="m" style="font-weight:700;margin-bottom:6px">' + {ur:'زیر التوا: ',en:'Pending: ',es:'Pendientes: '}[lang] + pendR.length + '</div>' : '') + pendR.map(function(r) {
 var pb = r.partName ? '<br><span class="m">' + L[lang].part + ' <b>' + r.partName + '</b> (Cost: ' + db.shop.cur + (r.partCost || 0) + ')</span>' : '';
-return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + (r.done ? L[lang].done : L[lang].pend) + '</button></div></div>';
+return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + {ur:'✓ مکمل',en:'✓ Done',es:'✓ Hecho'}[lang] + '</button></div></div>';
 }).join('') || '<div class="m">' + L[lang].noRep + '</div>';
 
 document.getElementById('khataList').innerHTML = db.khata.map(function(k) { return '<div class="item"><div><b>' + k.cust + '</b> (' + k.phone + ')</div><div><b>' + db.shop.cur + k.amt + '</b> <button class="btn q" onclick="payK(' + k.id + ')">' + L[lang].paid + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noKhata + '</div>';
 document.getElementById('purList').innerHTML = db.purchases.map(function(p) { return '<div class="item"><div><b>' + p.sup + '</b> - ' + p.item + '</div><b>' + db.shop.cur + p.amt + '</b></div>'; }).join('') || '<div class="m">' + L[lang].noPur + '</div>';
 renderRpt();
-document.getElementById('histList').innerHTML = db.sales.map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">' + s.date + '</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="startRet(' + s.id + ')">' + L[lang].retBtn + '</button> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delSale(' + s.id + ')">' + {ur:'حذف',en:'Delete',es:'Eliminar'}[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noSale + '</div>';
+document.getElementById('histList').innerHTML = db.sales.filter(function(s) { return !s.stub; }).map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">' + s.date + '</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="startRet(' + s.id + ')">' + L[lang].retBtn + '</button> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delSale(' + s.id + ')">' + {ur:'حذف',en:'Delete',es:'Eliminar'}[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noSale + '</div>';
+var doneToday = db.repairs.filter(function(r) { return r.done && !r.stub; });
+if (doneToday.length) document.getElementById('histList').insertAdjacentHTML('afterbegin', '<div class="m" style="font-weight:700;margin-bottom:6px">' + {ur:'آج مکمل ریپیئر (ایک دن بعد ہٹ جائیں گے)',en:'Repairs done today (cleared after one day)',es:'Reparaciones hechas hoy (se borran en un día)'}[lang] + '</div>' + doneToday.map(function(r) { return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ')<br><span class="m">' + db.shop.cur + r.fee + '</span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') + '<hr>');
 document.getElementById('sName').value = db.shop.name;
 document.getElementById('sPhone').value = db.shop.phone;
 document.getElementById('sCur').value = db.shop.cur;
@@ -620,6 +671,40 @@ document.getElementById('sDesc').value = db.shop.desc || '';
 
 setPre('today');
 render();
+
+// BACKUP / RESTORE
+var BK = { ur: ['بیک اپ فائل بن گئی ✓', 'یہ بیک اپ فائل صحیح نہیں ہے', 'موجودہ سارا ڈیٹا ہٹ کر اس فائل کا ڈیٹا آ جائے گا۔ جاری رکھیں؟', 'ڈیٹا واپس آ گیا ✓ پروڈکٹس: '],
+en: ['Backup file created ✓', 'This is not a valid backup file', 'All current data will be replaced by the data in this file. Continue?', 'Data restored ✓ Products: '],
+es: ['Copia creada ✓', 'Este archivo de copia no es válido', 'Todos los datos actuales se reemplazarán por los de este archivo. ¿Continuar?', 'Datos restaurados ✓ Productos: '] };
+document.getElementById('bkSave').onclick = function() {
+var blob = new Blob([JSON.stringify({ app: 'mobile-shop', saved: new Date().toISOString(), data: db }, null, 1)], { type: 'application/json' });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'mobile-shop-backup-' + ymd() + '.json';
+document.body.appendChild(a); a.click(); document.body.removeChild(a);
+setTimeout(function() { URL.revokeObjectURL(a.href); }, 2000);
+alert(BK[lang][0]);
+};
+document.getElementById('bkLoad').onclick = function() { document.getElementById('bkFile').click(); };
+document.getElementById('bkFile').onchange = function() {
+var f = this.files[0], inp = this;
+if (!f) return;
+var rd = new FileReader();
+rd.onload = function() {
+try {
+var o = JSON.parse(rd.result), d = o && o.data ? o.data : o;
+if (!d || !Array.isArray(d.products)) throw new Error('bad');
+if (!confirm(BK[lang][2])) return;
+var b = blankDb();
+Object.keys(b).forEach(function(k) { if (d[k] === undefined) d[k] = b[k]; });
+db = d;
+save();
+alert(BK[lang][3] + db.products.length);
+} catch (e) { alert(BK[lang][1]); }
+inp.value = '';
+};
+rd.readAsText(f);
+};
 
 // PRODUCTS: filters and add form
 function showProdForm() { var f = document.getElementById('prodForm'); f.style.display = 'block'; f.scrollIntoView({ block: 'start' }); document.getElementById('pName').focus(); }

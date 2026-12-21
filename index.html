@@ -75,7 +75,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <aside>
 <button class="btn q" id="logout" data-en="Log out" data-es="Salir" data-ur="لاگ آؤٹ">Log out</button>
 <div class="m" id="sync"></div>
-<div class="m" style="font-size:11px;opacity:.6">v10 · 19 Dec</div>
+<div class="m" style="font-size:11px;opacity:.6">v11 · 19 Dec</div>
 <h1 id="shopTitle">موبائل شاپ بلنگ</h1>
 <select id="langSel"><option value="ur">اردو</option><option value="en">English</option><option value="es">Español</option></select>
 <select id="menuDrop">
@@ -143,6 +143,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <section id="prod">
 <div class="card">
 <div class="row" style="margin:0"><button class="btn" id="pAllBtn"></button><button class="btn sec" id="pLowBtn"></button><button class="btn sec" id="pOutBtn"></button><button class="btn" id="pAddBtn"></button></div>
+<input id="pSearch" type="search" style="margin-top:8px" data-pur="🔍 پروڈکٹ، برانڈ، ماڈل یا کوڈ تلاش کریں" data-pen="🔍 Search product, brand, model or code" data-pes="🔍 Buscar producto, marca, modelo o código">
 <div class="m" id="prodCount" style="font-weight:700;margin-top:8px"></div>
 </div>
 <div class="card" id="prodForm" style="display:none">
@@ -255,7 +256,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <script>
 function blankDb() { return { shop: { name: 'Mobile Shop', phone: '', cur: '€', desc: '' }, products: [], sales: [], repairs: [], khata: [], purchases: [], returns: [] }; }
 var db = blankDb(), uid = null;
-var prodFilter = '', cart = [], rParts = [], lang = localStorage.getItem('mobPOS_lang') || 'en';
+var prodQ = '', prodFilter = '', cart = [], rParts = [], lang = localStorage.getItem('mobPOS_lang') || 'en';
 
 var L = {
 ur: { empty:'بل خالی ہے', sub:'کل:', disc:'ڈسکاؤنٹ:', tot:'واجب الادا:', saved:'محفوظ!', noItem:'پہلے آئٹم شامل کریں', noMatch:'کوئی پارٹ نہیں ملا', stock:'اسٹاک:', lowAlert:'⚠️ کم اسٹاک الرٹ:', print:'پرنٹ', retBtn:'واپسی', done:'مکمل', pend:'زیر التوا', paid:'وصول', noKhata:'کوئی بقایا نہیں', noRep:'کوئی ریکارڈ نہیں', noPur:'کوئی ریکارڈ نہیں', noRet:'کوئی ریکارڈ نہیں', noSale:'کوئی ریکارڈ نہیں', selProd:'پروڈکٹ منتخب کریں...', cash:'کیش:', card:'کارڈ:', bank:'آن لائن:', part:'پارٹس:', pCost:'پارٹس لاگت:', pick:'+ منتخب', editBtn:'Edit', delBtn:'Delete', addBtn:'پروڈکٹ شامل کریں', updBtn:'اپ ڈیٹ کریں', delConfirm:'ڈیلیٹ کریں؟' },
@@ -642,8 +643,9 @@ var al = document.getElementById('pAllBtn'); al.textContent = PL.all + ' (' + db
 lb.textContent = PL.low + ' (' + nLow + ')'; lb.className = prodFilter === 'low' ? 'btn' : 'btn sec';
 ob.textContent = PL.out + ' (' + nOut + ')'; ob.className = prodFilter === 'out' ? 'btn' : 'btn sec';
 ab.textContent = PL.add;
-var shown = db.products.filter(function(p) { return !prodFilter || pStat(p) === prodFilter; });
-document.getElementById('prodCount').textContent = PL.tot + db.products.length + (prodFilter ? ' · ' + (prodFilter === 'low' ? PL.low : PL.out) + ': ' + shown.length : '');
+var qWords = prodQ.toLowerCase().split(/\s+/).filter(Boolean);
+var shown = db.products.filter(function(p) { return (!prodFilter || pStat(p) === prodFilter) && (!qWords.length || matchP(p, qWords)); });
+document.getElementById('prodCount').textContent = PL.tot + db.products.length + ((prodFilter || qWords.length) ? ' · ' + (prodFilter ? (prodFilter === 'low' ? PL.low : PL.out) : {ur:'نتائج',en:'Results',es:'Resultados'}[lang]) + ': ' + shown.length : '');
 var stT = {ur:['اسٹاک ختم','کم','موجود'],en:['Out of stock','Low','In stock'],es:['Agotado','Bajo','Disponible']}[lang];
 document.getElementById('prodList').innerHTML = shown.map(function(p, k) {
 var st = pStat(p);
@@ -710,7 +712,8 @@ rd.readAsText(f);
 function showProdForm() { var f = document.getElementById('prodForm'); f.style.display = 'block'; f.scrollIntoView({ block: 'start' }); document.getElementById('pName').focus(); }
 function hideProdForm() { document.getElementById('prodForm').style.display = 'none'; }
 document.getElementById('pAddBtn').onclick = showProdForm;
-document.getElementById('pAllBtn').onclick = function() { prodFilter = ''; render(); };
+document.getElementById('pAllBtn').onclick = function() { prodFilter = ''; prodQ = ''; document.getElementById('pSearch').value = ''; render(); };
+document.getElementById('pSearch').oninput = function() { prodQ = this.value; render(); };
 document.getElementById('pLowBtn').onclick = function() { prodFilter = prodFilter === 'low' ? '' : 'low'; render(); };
 document.getElementById('pOutBtn').onclick = function() { prodFilter = prodFilter === 'out' ? '' : 'out'; render(); };
 document.getElementById('addProd').addEventListener('click', function() { setTimeout(function() { if (!document.getElementById('pName').value) hideProdForm(); }, 50); });

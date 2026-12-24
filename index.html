@@ -50,6 +50,9 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 #scanModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #scanModal .card{width:100%;max-width:380px;margin:auto}
 @media print{#scanModal{display:none!important}}
+#pfModal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);z-index:20;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+#pfModal .card{width:100%;max-width:520px;margin:auto}
+@media print{#pfModal{display:none!important}}
 @media(max-width:700px){.wrap{flex-direction:column}aside{width:100%}nav{display:none}}
 @media print{.wrap{display:none!important}#pZone{display:block!important;white-space:pre-wrap;font:13px/1.5 monospace;direction:ltr;text-align:left}}
 #auth{position:fixed;inset:0;background:var(--bg);display:flex;overflow:auto;padding:16px;z-index:9}
@@ -60,6 +63,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <body>
 <div id="pZone"></div>
 <div id="scanModal"><div class="card"><div id="scanReader" style="width:100%"></div><div id="scanMsg" style="font-weight:700;text-align:center;min-height:2em;margin:6px 0"></div><button class="btn sec" id="scanClose" data-ur="بند کریں" data-en="Close" data-es="Cerrar">بند کریں</button></div></div>
+<div id="pfModal"><div class="card"><div id="pfBody"></div><button class="btn sec" id="pfClose" data-ur="بند کریں" data-en="Close" data-es="Cerrar">بند کریں</button></div></div>
 <div id="rcModal"><div class="card"><pre id="rmText"></pre><div class="row"><button class="btn" id="rmPrint" data-ur="پرنٹ" data-en="Print" data-es="Imprimir">پرنٹ</button><button class="btn q" id="rmClose" data-ur="بند کریں" data-en="Close" data-es="Cerrar">بند کریں</button></div></div></div>
 <div id="auth"><div class="card">
 <select id="aLang"><option value="en">English</option><option value="es">Español</option><option value="ur">اردو</option></select>
@@ -75,7 +79,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <aside>
 <button class="btn q" id="logout" data-en="Log out" data-es="Salir" data-ur="لاگ آؤٹ">Log out</button>
 <div class="m" id="sync"></div>
-<div class="m" style="font-size:11px;opacity:.6">v11 · 19 Dec</div>
+<div class="m" style="font-size:11px;opacity:.6">v13 · 19 Dec</div>
 <h1 id="shopTitle">موبائل شاپ بلنگ</h1>
 <select id="langSel"><option value="ur">اردو</option><option value="en">English</option><option value="es">Español</option></select>
 <select id="menuDrop">
@@ -228,6 +232,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <div class="card"><span class="m" data-ur="کھاتا" data-en="Credit" data-es="Crédito">کھاتا</span><b id="stKhata">€0</b></div>
 </div>
 <div class="card" id="rptPay"></div>
+<button class="btn sec" id="pfBtn" data-ur="🔍 منافع کی تفصیل" data-en="🔍 Profit details" data-es="🔍 Detalle de beneficio" style="margin-bottom:8px">🔍 Profit details</button>
 <div class="card" id="rptList"></div>
 </section>
 
@@ -256,6 +261,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px;dir
 <script>
 function blankDb() { return { shop: { name: 'Mobile Shop', phone: '', cur: '€', desc: '' }, products: [], sales: [], repairs: [], khata: [], purchases: [], returns: [] }; }
 var db = blankDb(), uid = null;
+var DEL = { ur: 'حذف', en: 'Delete', es: 'Eliminar' };
 var prodQ = '', prodFilter = '', cart = [], rParts = [], lang = localStorage.getItem('mobPOS_lang') || 'en';
 
 var L = {
@@ -385,7 +391,7 @@ var qty = Number(document.getElementById('retQty').value) || 0, ref = Number(doc
 if (!p || qty <= 0) return alert('Select product & qty');
 p.stock += qty;
 var cLost = (Number(p.cost) || 0) * qty;
-var rObj = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), prodName: p.name, qty: qty, amt: ref, profitLost: cLost > 0 ? Math.max(0, ref - cLost) : 0, cust: document.getElementById('retCust').value.trim() || 'Walk-in', reason: document.getElementById('retRsn').value.trim() || '-' };
+var rObj = { id: Date.now(), pid: p.id, ymd: ymd(), date: new Date().toLocaleString(), prodName: p.name, qty: qty, amt: ref, profitLost: cLost > 0 ? Math.max(0, ref - cLost) : 0, cust: document.getElementById('retCust').value.trim() || 'Walk-in', reason: document.getElementById('retRsn').value.trim() || '-' };
 db.returns.unshift(rObj);
 ['retRef','retCust','retRsn'].forEach(function(i) { document.getElementById(i).value = ''; });
 document.getElementById('retQty').value = 1;
@@ -500,11 +506,12 @@ box.innerHTML = rParts.map(function(pt) { return '<div class="item" style="paddi
 function addRep(pr) {
 var c = document.getElementById('rCust').value.trim(), m = document.getElementById('rModel').value.trim();
 if (!c || !m) return alert('Customer & Model required');
-rParts.forEach(function(pt) { if (pt.pid) { var inv = db.products.find(function(x) { return x.id === pt.pid; }); if (inv && inv.stock > 0) inv.stock -= 1; } });
+var usedP = [];
+rParts.forEach(function(pt) { if (pt.pid) { var inv = db.products.find(function(x) { return x.id === pt.pid; }); if (inv && inv.stock > 0) { inv.stock -= 1; usedP.push(pt.pid); } } });
 var pCost = Number(rParts.reduce(function(s, x) { return s + x.cost; }, 0).toFixed(2));
 var pSale = Number(rParts.reduce(function(s, x) { return s + x.price; }, 0).toFixed(2));
 var pSum = rParts.map(function(x) { return x.name + ' (' + db.shop.cur + x.price + ')'; }).join(', ');
-var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, partSale: pSale, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
+var r = { id: Date.now(), ymd: ymd(), date: new Date().toLocaleString(), cust: c, phone: document.getElementById('rPhone').value.trim(), model: m, fault: document.getElementById('rFault').value.trim(), partName: pSum, partCost: pCost, partSale: pSale, pids: usedP, fee: Number(document.getElementById('rFee').value) || 0, mode: document.getElementById('rMode').value, done: false };
 db.repairs.unshift(r);
 rParts = [];
 ['rCust','rPhone','rModel','rFault','rPSearch','rCPName','rCPCost','rFee'].forEach(function(i) { document.getElementById(i).value = ''; });
@@ -534,8 +541,8 @@ document.getElementById('addPur').onclick = function() {
 var sup = document.getElementById('purSup').value.trim(), it = document.getElementById('purItem').value.trim(), q = Number(document.getElementById('purQty').value) || 0, c = Number(document.getElementById('purCost').value) || 0, s = Number(document.getElementById('purSell').value) || 0;
 if (!sup || !it || q <= 0) return alert('Fill required fields');
 var ex = db.products.find(function(p) { return p.name.toLowerCase() === it.toLowerCase(); });
-if (ex) { ex.stock += q; if (c > 0) ex.cost = c; if (s > 0) ex.price = s; } else { db.products.unshift({ id: Date.now(), name: it, brand: '', price: s || c, cost: c, stock: q, low: 2, code: '' }); }
-db.purchases.unshift({ id: Date.now(), ymd: ymd(), sup: sup, item: it + ' x' + q, amt: Number((q * c).toFixed(2)), date: new Date().toLocaleDateString() });
+var pPid; if (ex) { pPid = ex.id; ex.stock += q; if (c > 0) ex.cost = c; if (s > 0) ex.price = s; } else { pPid = Date.now(); db.products.unshift({ id: pPid, name: it, brand: '', price: s || c, cost: c, stock: q, low: 2, code: '' }); }
+db.purchases.unshift({ id: Date.now() + 1, pid: pPid, q: q, ymd: ymd(), sup: sup, item: it + ' x' + q, amt: Number((q * c).toFixed(2)), date: new Date().toLocaleDateString() });
 ['purSup','purItem','purQty','purCost','purSell'].forEach(function(i) { document.getElementById(i).value = ''; });
 save();
 };
@@ -580,7 +587,7 @@ var netP = Math.max(0, sL.reduce(function(s, x) { return s + (x.profit || 0); },
 var cT = 0, cdT = 0, bT = 0;
 sL.forEach(function(s) { var a = Number(s.paid !== undefined ? s.paid : s.total) || 0; if (s.mode === 'Card') cdT += a; else if (s.mode === 'Online') bT += a; else cT += a; });
 repL.forEach(function(r) { var f = Number(r.fee) || 0; if (r.mode === 'Card') cdT += f; else if (r.mode === 'Online') bT += f; else cT += f; });
-return { sL: sL, repL: repL, totS: _netS + totRPS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
+return { rL: rL, sL: sL, repL: repL, totS: _netS + totRPS, totR: totR, netP: netP, totRet: rL.reduce(function(s, x) { return s + x.amt; }, 0), totPur: pL.reduce(function(s, x) { return s + x.amt; }, 0), totK: db.khata.reduce(function(s, x) { return s + x.amt; }, 0), cT: cT, cdT: cdT, bT: bT };
 }
 
 function renderRpt() {
@@ -630,7 +637,7 @@ var cs = document.getElementById('retSel').value;
 document.getElementById('retSel').innerHTML = '<option value="">' + L[lang].selProd + '</option>' + db.products.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (' + db.shop.cur + p.price + ')</option>'; }).join('');
 if (cs) document.getElementById('retSel').value = cs;
 
-document.getElementById('retList').innerHTML = db.returns.filter(function(r) { return !r.stub; }).map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
+document.getElementById('retList').innerHTML = db.returns.filter(function(r) { return !r.stub; }).map(function(r) { return '<div class="item"><div><b>' + r.prodName + ' x' + r.qty + '</b> (' + r.cust + ')</div><div><b class="warn">-' + db.shop.cur + r.amt + '</b> <button class="btn q" onclick="pRetSlip(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delRet(' + r.id + ')">' + DEL[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noRet + '</div>';
 
 var PL = {
 ur: { all: 'سب', low: 'کم اسٹاک', out: 'اسٹاک ختم', add: '➕ شامل کریں', tot: 'کل پروڈکٹس: ', none: 'کوئی پروڈکٹ نہیں', cost: 'خرید ', code: 'کوڈ ' },
@@ -656,15 +663,15 @@ return '<div class="item"><div><b>' + (k + 1) + '. ' + p.name + '</b>' + (p.bran
 var pendR = db.repairs.filter(function(r) { return !r.done; });
 document.getElementById('repList').innerHTML = (pendR.length ? '<div class="m" style="font-weight:700;margin-bottom:6px">' + {ur:'زیر التوا: ',en:'Pending: ',es:'Pendientes: '}[lang] + pendR.length + '</div>' : '') + pendR.map(function(r) {
 var pb = r.partName ? '<br><span class="m">' + L[lang].part + ' <b>' + r.partName + '</b> (Cost: ' + db.shop.cur + (r.partCost || 0) + ')</span>' : '';
-return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + {ur:'✓ مکمل',en:'✓ Done',es:'✓ Hecho'}[lang] + '</button></div></div>';
+return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ') - ' + r.fault + pb + '<br><span class="m">Charges: <b>' + db.shop.cur + r.fee + '</b></span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" onclick="togRep(' + r.id + ')">' + {ur:'✓ مکمل',en:'✓ Done',es:'✓ Hecho'}[lang] + '</button> <button class="btn q" style="color:var(--bad)" onclick="delRep(' + r.id + ')">' + DEL[lang] + '</button></div></div>';
 }).join('') || '<div class="m">' + L[lang].noRep + '</div>';
 
-document.getElementById('khataList').innerHTML = db.khata.map(function(k) { return '<div class="item"><div><b>' + k.cust + '</b> (' + k.phone + ')</div><div><b>' + db.shop.cur + k.amt + '</b> <button class="btn q" onclick="payK(' + k.id + ')">' + L[lang].paid + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noKhata + '</div>';
-document.getElementById('purList').innerHTML = db.purchases.map(function(p) { return '<div class="item"><div><b>' + p.sup + '</b> - ' + p.item + '</div><b>' + db.shop.cur + p.amt + '</b></div>'; }).join('') || '<div class="m">' + L[lang].noPur + '</div>';
+document.getElementById('khataList').innerHTML = db.khata.map(function(k) { return '<div class="item"><div><b>' + k.cust + '</b> (' + k.phone + ')</div><div><b>' + db.shop.cur + k.amt + '</b> <button class="btn q" onclick="payK(' + k.id + ')">' + L[lang].paid + '</button> <button class="btn q" style="color:var(--bad)" onclick="delK(' + k.id + ')">' + DEL[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noKhata + '</div>';
+document.getElementById('purList').innerHTML = db.purchases.map(function(p) { return '<div class="item"><div><b>' + p.sup + '</b> - ' + p.item + '</div><b>' + db.shop.cur + p.amt + '</b> <button class="btn q" style="color:var(--bad)" onclick="delPur(' + p.id + ')">' + DEL[lang] + '</button></div>'; }).join('') || '<div class="m">' + L[lang].noPur + '</div>';
 renderRpt();
 document.getElementById('histList').innerHTML = db.sales.filter(function(s) { return !s.stub; }).map(function(s) { return '<div class="item"><div><b>' + s.cust + '</b> <span class="m">' + s.date + '</span></div><div><b>' + db.shop.cur + s.total + '</b> <button class="btn q" onclick="startRet(' + s.id + ')">' + L[lang].retBtn + '</button> <button class="btn q" onclick="repId(' + s.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delSale(' + s.id + ')">' + {ur:'حذف',en:'Delete',es:'Eliminar'}[lang] + '</button></div></div>'; }).join('') || '<div class="m">' + L[lang].noSale + '</div>';
 var doneToday = db.repairs.filter(function(r) { return r.done && !r.stub; });
-if (doneToday.length) document.getElementById('histList').insertAdjacentHTML('afterbegin', '<div class="m" style="font-weight:700;margin-bottom:6px">' + {ur:'آج مکمل ریپیئر (ایک دن بعد ہٹ جائیں گے)',en:'Repairs done today (cleared after one day)',es:'Reparaciones hechas hoy (se borran en un día)'}[lang] + '</div>' + doneToday.map(function(r) { return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ')<br><span class="m">' + db.shop.cur + r.fee + '</span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button></div></div>'; }).join('') + '<hr>');
+if (doneToday.length) document.getElementById('histList').insertAdjacentHTML('afterbegin', '<div class="m" style="font-weight:700;margin-bottom:6px">' + {ur:'آج مکمل ریپیئر (ایک دن بعد ہٹ جائیں گے)',en:'Repairs done today (cleared after one day)',es:'Reparaciones hechas hoy (se borran en un día)'}[lang] + '</div>' + doneToday.map(function(r) { return '<div class="item"><div><b>' + r.model + '</b> (' + r.cust + ')<br><span class="m">' + db.shop.cur + r.fee + '</span></div><div><button class="btn q" onclick="pTicket(' + r.id + ')">' + L[lang].print + '</button> <button class="btn q" style="color:var(--bad)" onclick="delRep(' + r.id + ')">' + DEL[lang] + '</button></div></div>'; }).join('') + '<hr>');
 document.getElementById('sName').value = db.shop.name;
 document.getElementById('sPhone').value = db.shop.phone;
 document.getElementById('sCur').value = db.shop.cur;
@@ -673,6 +680,70 @@ document.getElementById('sDesc').value = db.shop.desc || '';
 
 setPre('today');
 render();
+
+// DELETE MISTAKES (repairs, returns, purchases, credit) - stock is put back
+function askDel(k) { return confirm({ ur: ['یہ ریپیئر حذف کریں؟ استعمال شدہ پرزے واپس اسٹاک میں جائیں گے۔', 'یہ واپسی حذف کریں؟ اسٹاک میں سے وہ تعداد دوبارہ کم ہو جائے گی۔', 'یہ خریداری حذف کریں؟ اسٹاک سے وہ تعداد کم ہو جائے گی۔', 'یہ ادھار کی انٹری حذف کریں؟'],
+en: ['Delete this repair? Parts used go back into stock.', 'Delete this return? That quantity is taken out of stock again.', 'Delete this purchase? That quantity is taken out of stock.', 'Delete this credit entry?'],
+es: ['¿Eliminar esta reparación? Las piezas vuelven al stock.', '¿Eliminar esta devolución? Esa cantidad sale del stock otra vez.', '¿Eliminar esta compra? Esa cantidad sale del stock.', '¿Eliminar esta deuda?'] }[lang][k]); }
+function prodByName(n) { n = String(n).trim().toLowerCase(); return db.products.find(function(x) { return x.name.toLowerCase() === n; }); }
+window.delRep = function(id) {
+var r = db.repairs.find(function(x) { return x.id === id; });
+if (!r || !askDel(0)) return;
+(r.pids || []).forEach(function(pid) { var p = db.products.find(function(x) { return x.id === pid; }); if (p) p.stock += 1; });
+db.repairs = db.repairs.filter(function(x) { return x.id !== id; }); save();
+};
+window.delRet = function(id) {
+var r = db.returns.find(function(x) { return x.id === id; });
+if (!r || !askDel(1)) return;
+var p = db.products.find(function(x) { return x.id === r.pid; }) || prodByName(r.prodName);
+if (p) p.stock = Math.max(0, p.stock - (Number(r.qty) || 0));
+db.returns = db.returns.filter(function(x) { return x.id !== id; }); save();
+};
+window.delPur = function(id) {
+var r = db.purchases.find(function(x) { return x.id === id; });
+if (!r || !askDel(2)) return;
+var m = /^(.*) x(\d+(?:\.\d+)?)$/.exec(r.item || '');
+var p = db.products.find(function(x) { return x.id === r.pid; }) || (m && prodByName(m[1]));
+var q = r.q !== undefined ? Number(r.q) : (m ? Number(m[2]) : 0);
+if (p) p.stock = Math.max(0, p.stock - q);
+db.purchases = db.purchases.filter(function(x) { return x.id !== id; }); save();
+};
+window.delK = function(id) { if (!askDel(3)) return; db.khata = db.khata.filter(function(x) { return x.id !== id; }); save(); };
+
+// PROFIT DETAILS
+document.getElementById('pfClose').onclick = function() { document.getElementById('pfModal').style.display = 'none'; };
+document.getElementById('pfBtn').onclick = function() {
+var d = getRpt(), cur = db.shop.cur, f = function(n) { return cur + Number(n).toFixed(2); };
+var T = { ur: { b: 'بل', r: 'واپسیاں (منافع میں سے کم)', rp: 'ریپیئر (چارجز − پرزے کی خرید)', adj: 'ڈسکاؤنٹ / فرق:', nocost: '⚠ خرید قیمت 0 ہے، اس بل کا منافع 0 گنا گیا', old: 'پرانا بل (تفصیل مٹ چکی)', bt: 'بلوں کا منافع', rt: 'واپسی کا نقصان', pt: 'ریپیئر کا منافع', net: 'خالص منافع', none: 'کوئی ریکارڈ نہیں' },
+en: { b: 'Bills', r: 'Returns (taken off profit)', rp: 'Repairs (charges − part cost)', adj: 'Discount / difference:', nocost: '⚠ Cost is 0, so this bill counted 0 profit', old: 'Older bill (details cleared)', bt: 'Bills profit', rt: 'Returns loss', pt: 'Repairs profit', net: 'Net profit', none: 'No records' },
+es: { b: 'Facturas', r: 'Devoluciones (se restan)', rp: 'Reparaciones (cargo − coste pieza)', adj: 'Descuento / diferencia:', nocost: '⚠ El coste es 0, esta factura contó 0 de beneficio', old: 'Factura antigua (detalle borrado)', bt: 'Beneficio facturas', rt: 'Pérdida devoluciones', pt: 'Beneficio reparaciones', net: 'Beneficio neto', none: 'Sin registros' } }[lang];
+var h = '<b>' + T.b + '</b>', bP = 0;
+d.sL.forEach(function(s) {
+var p = Number(s.profit) || 0, calc = 0, costTot = 0, lines = '';
+(s.items || []).forEach(function(it) {
+var c = Number(it.cost) || 0, pr = Number(it.price) || 0, q = Number(it.qty) || 1;
+calc += (pr - c) * q; costTot += c * q;
+lines += '<div class="m">' + it.name + ': (' + f(pr) + ' − ' + f(c) + ') × ' + q + ' = ' + f((pr - c) * q) + '</div>';
+});
+bP += p;
+h += '<div class="item" style="display:block"><div><b>' + (s.cust || T.old) + '</b> · ' + f(s.total) + '</div>' + lines;
+if ((s.items || []).length) {
+if (costTot === 0) h += '<div class="m" style="color:var(--bad)">' + T.nocost + '</div>';
+else if (Math.abs(p - calc) > 0.004) h += '<div class="m" style="color:var(--bad)">' + T.adj + ' ' + f(p - calc) + '</div>';
+}
+h += '<div><b>= ' + f(p) + '</b></div></div>';
+});
+if (!d.sL.length) h += '<div class="m">' + T.none + '</div>';
+var rLoss = 0; h += '<hr><b>' + T.r + '</b>';
+d.rL.forEach(function(r) { var l = Number(r.profitLost) || 0; rLoss += l; h += '<div class="item"><span>' + (r.prodName || '') + ' ' + f(r.amt) + '</span><b>− ' + f(l) + '</b></div>'; });
+if (!d.rL.length) h += '<div class="m">' + T.none + '</div>';
+var rpP = 0; h += '<hr><b>' + T.rp + '</b>';
+d.repL.forEach(function(r) { var p = (Number(r.fee) || 0) - (Number(r.partCost) || 0); rpP += p; h += '<div class="item"><span>' + (r.model || '[Repair]') + ' ' + f(r.fee) + ' − ' + f(r.partCost || 0) + '</span><b>' + f(p) + '</b></div>'; });
+if (!d.repL.length) h += '<div class="m">' + T.none + '</div>';
+h += '<hr><div>' + T.bt + ': <b>' + f(bP) + '</b></div><div>' + T.rt + ': <b>− ' + f(rLoss) + '</b></div><div>' + T.pt + ': <b>' + f(rpP) + '</b></div><div style="font-size:1.15em;margin-top:6px">' + T.net + ': <b>' + f(Math.max(0, bP - rLoss + rpP)) + '</b></div>';
+document.getElementById('pfBody').innerHTML = h;
+document.getElementById('pfModal').style.display = 'flex';
+};
 
 // BACKUP / RESTORE
 var BK = { ur: ['بیک اپ فائل بن گئی ✓', 'یہ بیک اپ فائل صحیح نہیں ہے', 'موجودہ سارا ڈیٹا ہٹ کر اس فائل کا ڈیٹا آ جائے گا۔ جاری رکھیں؟', 'ڈیٹا واپس آ گیا ✓ پروڈکٹس: '],
